@@ -1,31 +1,35 @@
-# Hello, I'm Christopher and I'm a Software Engineer
+# Christopher Brum, Software Engineer
 
-Welcome to my [portfolio website](https://cbrum.dev/)! I'm a full-stack software engineer with a passion for building innovative solutions using a variety of programming languages and technologies. Here's a glimpse into my journey and some of the projects I've worked on.
+Source for my portfolio site, [cbrum.dev](https://cbrum.dev/).
 
 ## About Me
 
-I've dedicated years to honing my skills in programming, exploring languages such as Ruby, JavaScript, TypeScript, and Go. I've also gained valuable experience with different data stores, including PostgreSQL, MongoDB, DynamoDB, and Redis. My proficiency extends to frameworks and libraries like Rails, Sinatra, and React. Additionally, I'm proficient in cloud and containerization technologies like AWS, Digital Ocean, and Docker.
+I'm a backend-leaning full-stack software engineer in Portland, OR. I build and run production systems with Ruby on Rails, TypeScript, Node.js, and AWS, and I like owning them end to end, from architecture and implementation through testing, deployment, and monitoring.
 
-## Twine - Real-time WebSocket Infrastructure
+## Experience
 
-One of my recent achievements is co-creating Twine, a powerful WebSocket infrastructure. Twine leverages the capabilities of 8 pre-configured AWS services, providing a robust and scalable solution. Each Twine service is deployed directly onto an AWS user account, granting complete control over infrastructure and data. Twine ensures data integrity with built-in connection state recovery, preventing data loss due to dropped WebSocket connections. It seamlessly integrates with existing web applications through client and server libraries.
+### LoadUp, Software Engineer III (2024 to 2026)
 
-[Learn more about Twine](https://twine-realtime.github.io)
+I owned and built several of the systems that customers and revenue run through on a nationwide logistics platform's Rails app. Highlights:
 
-## Open-Source Projects
+- Built the booking API end to end in 6 weeks; it now handles 90%+ of customer traffic on a site with roughly 10,000 visits a day
+- Cut common search query times by 70%+ by implementing Elasticsearch and reindexing tens of millions of records into a dedicated Bonsai cluster
+- Maintained the Stripe, HubSpot, and Sidekiq systems behind $35M in annual revenue across 152,000+ transactions
 
-I have a passion for contributing to the open-source community. Here are some of my notable projects:
+### Twine, Software Engineer and Co-Creator (2023 to 2024)
 
-### Request Inspect
+[Twine](https://twine-realtime.github.io) is an open-source, auto-scaling WebSocket service I co-created with three other engineers. It deploys into a developer's own AWS account, was load tested to 96,000+ concurrent virtual users, and lets clients reconnect up to 24 hours later without losing a message. Built with TypeScript, Node.js, Socket.IO, Redis, Docker, and AWS.
 
-[Request Inspect](https://github.com/LeeyaD/request_inspect) is a web tool designed for observing and testing Webhooks and HTTP requests. It's built using a tech stack that includes React, NodeJS, Express, and MongoDB. The application is deployed on a Digital Ocean droplet with an NGINX reverse-proxy for efficient performance.
+## Projects
 
-### VoteVault
-
-**VoteVault** is a web application that facilitates the upload, sorting, and searching of registered voter data. This project was crafted using Ruby, Rails, and PostgreSQL, demonstrating my expertise in building efficient and user-friendly web applications.
+- [Snake Brains](https://github.com/ChristopherBrum/snake-brains): a post-apocalyptic twist on Snake. [Play it here.](https://cbrum.dev/snake-brains/)
+- [Request Inspect](https://github.com/LeeyaD/request_inspect): a real-time tool for capturing and inspecting webhook requests, built with React, Node.js, Express, and MongoDB.
+- [Plantasia](https://github.com/ChristopherBrum/Plantasia): a message board for plant lovers, built with Ruby, Sinatra, and PostgreSQL.
 
 ## Get in Touch
 
-If you'd like to connect or learn more about my projects, feel free to reach out via [email](mailto:christopher.brum@gmail.com) or connect with me on [LinkedIn](https://www.linkedin.com/in/chris-brum/).
+Reach me by [email](mailto:christopher.brum@gmail.com) or on [LinkedIn](https://www.linkedin.com/in/chris-brum/).
 
-Thank you for visiting my portfolio website, and I look forward to sharing more exciting projects with you!
+## About This Repo
+
+A static site served by GitHub Pages from `main`, based on a [Colorlib](https://colorlib.com) template.
