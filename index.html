@@ -52,14 +52,7 @@
 										<li><a href="#about">about me</a></li>
 										<li><a href="#twine">twine</a></li>
 										<li><a href="#loadup">loadup</a></li>
-										<li><a href="#open-source">open-source</a>
-											<!-- <ul class="submenu">
-													<li><a href="#">Request Inspect</a></li>
-													<li><a href="#">Plantasia</a></li>
-													<li><a href="#">Vote Manager</a></li>
-													<li><a href="#">Two-Wheeled Buy & Sell</a></li>
-											</ul> -->
-										</li>
+										<li><a href="#projects">projects</a></li>
 										<li><a href="#contact">Contact</a></li>
 									</ul>
 								</nav>
@@ -166,10 +159,13 @@
 										Most recently, I built <a href="https://twine-realtime.github.io/" target="_blank" id="twine-link">Twine</a>, a drop-in auto-scaling WebSocket Infrastructure for modern web applications that provides connection state recovery.
 									</p> -->
 									<p>
-										Hi, I'm Christopher, a software engineer passionate about solving complex problems, driving positive environmental change, and the power of collaboration. As a career transitioner with experience as a former small business owner and musician, I offer a unique blend of skills and perspectives to every team I join.
+										I'm a backend-leaning full-stack software engineer in Portland, OR. I build and run production systems with Ruby on Rails, TypeScript, Node.js, and AWS, and I like owning them end to end: architecture, implementation, testing, deployment, and the monitoring that tells you when something breaks.
 									</p>
 									<p>
-										Most recently, I co-created <a href="https://twine-realtime.github.io/" target="_blank" id="twine-link">Twine</a>, an open-source auto-scaling WebSocket infrastructure that provides web applications with real-time communication capabilities. Deployed onto a user's AWS account, Twine maintains developer control over each service's infrastructure and data, and provides out-of-the-box connection state recovery, ensuring data is never lost due to a dropped WebSocket connection.
+										Most recently, I spent two years on a nationwide logistics platform, where the booking API I built now handles 90%+ of customer traffic. Before that, I co-created <a href="https://twine-realtime.github.io/" target="_blank" id="twine-link">Twine</a>, an open-source real-time WebSocket service, and worked as a TA at Launch School, where I ran 250+ live coding interviews.
+									</p>
+									<p>
+										Before software, I ran a small business and played music. I'm still drawn to the same things: hard problems, good collaboration, and work that drives positive environmental change.
 									</p>
 								</div>
 							</div>
@@ -248,6 +244,7 @@
 									<a href="https://twine-realtime.github.io/" target="_blank">
 										<h2>Twine Real-Time</h2>
 									</a>
+									<p class="note">Software Engineer and Co-Creator · 2023 to 2024</p>
 								</div>
 								<p>
 									WebSockets are hard to scale and easy to drop. Twine solves both. It's an open-source real-time service I co-created with three other engineers across different parts of the world. Twine sits between an application's backend and its users, takes WebSocket traffic off the main servers, scales itself, and makes sure a dropped connection doesn't mean lost data.
@@ -340,22 +337,23 @@
 								<!-- Section Tittle -->
 								<div class="section-tittle text-center mb-50">
 									<h2>LoadUp</h2>
+									<p class="note">Software Engineer III · Aug 2024 to Sep 2026</p>
 								</div>
 								<p>
-									At LoadUp, I independently owned and built critical systems within a platform that matches moving and junk removal customers with local service providers.
+									LoadUp matches moving and junk removal customers with local service providers across the country. I owned and built several of the systems that customers and revenue run through on its Rails platform.
 								</p>
 								<p>
-									I kept $35M in annual revenue flowing across 152,000+ transactions by upgrading and maintaining Stripe payment infrastructure, HubSpot data synchronization, and Sidekiq-driven reporting pipelines. I cut search times for common queries by 70%+ by independently designing and building Elasticsearch from scratch, reindexing tens of millions of records into a dedicated Bonsai cluster.
+									The biggest was the booking API. I built it end to end in 6 weeks, and it now handles 90%+ of the company's customer traffic on a site that sees roughly 10,000 visits a day. I also connected Kustomer AI to our application through a new API, so thousands of quotes get created automatically instead of by an admin, and launched the platform's first quoting system in Rails and React, letting admins send custom-priced quotes that customers view and pay online.
 								</p>
 								<p>
-									I built the API powering LoadUp's booking tool end to end in 6 weeks, now handling 90%+ of the company's customer traffic on a site that sees roughly 10,000 visits a day. I engineered the API connecting Kustomer AI to our application and customers, enabling thousands of automated quote creations without manual admin work, and launched the platform's first quoting system, giving sys admins the ability to create custom-priced quotes for customers to view and pay online.
+									To speed up search, I implemented Elasticsearch search infrastructure and reindexed tens of millions of records into a dedicated Bonsai cluster, cutting common query times by 70%+. I maintained the Stripe payment infrastructure, HubSpot data sync, and Sidekiq reporting pipelines behind $35M in annual revenue across 152,000+ transactions.
 								</p>
 								<p>
-									I also set up Datadog dashboards and alerts that surface build and release logs instantly on deployment failure, giving the team its first visibility into failed deployments, and researched and architected an event-driven pub-sub system to consolidate outgoing communications to customers, service providers, partners, and internal users into a single mechanism.
+									For release reliability, I stabilized CI/CD, introduced Jest and React Testing Library for frontend tests, and added Datadog alerts for failed deployments. I also designed an event-driven pub-sub system to consolidate outgoing communications to customers, service providers, partners, and internal users.
 								</p>
 								<p>
 									<i class="note">
-										Technologies used: Ruby on Rails, PostgreSQL, Elasticsearch, Redis, Stripe, HubSpot, Kustomer, Sidekiq, Datadog, AWS
+										Technologies used: Ruby on Rails, React, PostgreSQL, Elasticsearch, Redis, Sidekiq, Stripe, HubSpot, Kustomer, Datadog, Jest, React Testing Library
 									</i>
 								</p>
 							</div>
@@ -364,50 +362,59 @@
 				</div>
 			</section>
 			<!-- LoadUp End -->
-			<!-- Open-Source Start -->
-			<section id="open-source" class="home-blog section-padding40">
+			<!-- Projects Start -->
+			<section id="projects" class="home-blog section-padding40">
 				<div class="container">
 					<div class="row">
 						<div class="col-lg-12">
 							<!-- Section Tittle -->
 							<div class="section-tittle mb-50">
-								<h2>Open-Source Projects</h2>
+								<h2>Projects</h2>
 							</div>
 						</div>
 					</div>
-					<div class="blog-active">
-						<div class="col-lg-6 col-md-6 col-sm-12">
-							<div class="single-location mb-30">
-								<div class="location-img">
-									<img src="assets/img/open-source/request-inspect.png" alt="Request Inspect: a tool for inspecting webhooks and HTTP requests">
+					<div class="row">
+						<div class="col-lg-4 col-md-6 mb-30">
+							<article class="project-card">
+								<h3>Snake Brains</h3>
+								<p>A post-apocalyptic twist on Snake starring Snake Plissken, where the game speeds up every 10 brains you eat.</p>
+								<ul class="project-tags">
+									<li>TypeScript</li><li>HTML</li><li>CSS</li>
+								</ul>
+								<div class="project-links">
+									<a href="https://github.com/ChristopherBrum/snake-brains" target="_blank" rel="noopener">Code &rarr;</a>
+									<a href="https://cbrum.dev/snake-brains/" target="_blank" rel="noopener">Play &rarr;</a>
 								</div>
-							</div>
+							</article>
 						</div>
-						<div class="col-lg-6 col-md-6 col-sm-12">
-							<div class="single-location mb-30">
-								<div class="location-img">
-									<img src="assets/img/open-source/votevault.png" alt="VoteVault: upload, sort, and search registered voter data">
+						<div class="col-lg-4 col-md-6 mb-30">
+							<article class="project-card">
+								<h3>Request Inspect</h3>
+								<p>A real-time tool for capturing and inspecting webhook requests, deployed on a DigitalOcean droplet behind an Nginx reverse proxy.</p>
+								<ul class="project-tags">
+									<li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Nginx</li>
+								</ul>
+								<div class="project-links">
+									<a href="https://github.com/LeeyaD/request_inspect" target="_blank" rel="noopener">Code &rarr;</a>
 								</div>
-							</div>
+							</article>
 						</div>
-						<div class="col-lg-6 col-md-6 col-sm-12">
-							<div class="single-location mb-30">
-								<div class="location-img">
-									<img src="assets/img/open-source/plantasia.png" alt="Plantasia: a message board for plant enthusiasts">
+						<div class="col-lg-4 col-md-6 mb-30">
+							<article class="project-card">
+								<h3>Plantasia</h3>
+								<p>A message board where plant lovers start discussions and comment, with admin moderation.</p>
+								<ul class="project-tags">
+									<li>Ruby</li><li>Sinatra</li><li>PostgreSQL</li>
+								</ul>
+								<div class="project-links">
+									<a href="https://github.com/ChristopherBrum/Plantasia" target="_blank" rel="noopener">Code &rarr;</a>
 								</div>
-							</div>
-						</div>
-						<div class="col-lg-6 col-md-6 col-sm-12">
-							<div class="single-location mb-30">
-								<div class="location-img">
-									<img src="assets/img/open-source/two-wheeled.png" alt="2-Wheeled Buy/Sell: a marketplace for motorcycles and motorcycle parts">
-								</div>
-							</div>
+							</article>
 						</div>
 					</div>
 				</div>
 			</section>
-			<!-- Open-Source End -->
+			<!-- Projects End -->
 			<!--?  Contact Area start  -->
 			<section id="contact" class="testimonial-area">    
 				<div class="container">   
@@ -514,7 +521,7 @@
 															<li><a href="#about">about me</a></li>
 															<li><a href="#twine">twine</a></li>
 															<li><a href="#loadup">loadup</a></li>
-															<li><a href="#open-source">open-source</a></li>
+															<li><a href="#projects">projects</a></li>
 															<li><a href="#contact">Contact</a></li>
 														</ul>
 													</nav>
