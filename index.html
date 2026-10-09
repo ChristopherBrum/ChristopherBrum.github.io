@@ -1,27 +1,23 @@
 <!doctype html>
-<html class="no-js" lang="zxx">
+<html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta http-equiv="x-ua-compatible" content="ie=edge">
-	<title> Christopher Brum | Software Engineer</title>
-	<meta name="description" content="">
+	<title>Christopher Brum | Software Engineer</title>
+	<meta name="description" content="Christopher Brum is a full-stack software engineer in Portland, OR who builds and operates production systems with Ruby on Rails, TypeScript, Node.js, and AWS.">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<!-- <link rel="manifest" href="site.webmanifest"> -->
+	<meta property="og:title" content="Christopher Brum | Software Engineer">
+	<meta property="og:description" content="Full-stack software engineer in Portland, OR building production systems with Ruby on Rails, TypeScript, Node.js, and AWS.">
+	<meta property="og:url" content="https://cbrum.dev/">
+	<meta property="og:image" content="https://cbrum.dev/assets/img/chris-bw.png">
 	<link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
 
 	<!-- CSS here -->
 	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
-	<link rel="stylesheet" href="assets/css/owl.carousel.min.css">
 	<link rel="stylesheet" href="assets/css/slicknav.css">
-	<link rel="stylesheet" href="assets/css/progressbar_barfiller.css">
-	<link rel="stylesheet" href="assets/css/gijgo.css">
 	<link rel="stylesheet" href="assets/css/animate.min.css">
-	<link rel="stylesheet" href="assets/css/animated-headline.css">
-	<link rel="stylesheet" href="assets/css/magnific-popup.css">
 	<link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
 	<link rel="stylesheet" href="assets/css/themify-icons.css">
 	<link rel="stylesheet" href="assets/css/slick.css">
-	<link rel="stylesheet" href="assets/css/nice-select.css">
 	<link rel="stylesheet" href="assets/css/style.css">
 	<link rel="stylesheet" href="assets/css/final.css">
 </head>
@@ -54,8 +50,8 @@
 									<ul id="navigation">
 										<li><a href="#">Home</a></li>
 										<li><a href="#about">about me</a></li>
+										<li><a href="#twine">twine</a></li>
 										<li><a href="#loadup">loadup</a></li>
-									<li><a href="#twine">twine</a></li>
 										<li><a href="#open-source">open-source</a>
 											<!-- <ul class="submenu">
 													<li><a href="#">Request Inspect</a></li>
@@ -92,7 +88,7 @@
 						<div class="row align-items-center">
 							<div class="col-xl-4 col-lg-5 col-md-5 col-sm-4">
 								<div class="employee">
-									<img src="assets/img/chris-bw.png" alt="">
+									<img src="assets/img/chris-bw.png" alt="Portrait of Christopher Brum">
 								</div>
 							</div>
 							<div class="col-xl-8 col-lg-7 col-md-7 col-sm-8">
@@ -120,28 +116,28 @@
 									<div class="about-info-wrapper d-flex justify-content-between flex-wrap">
 										<div class="icon">
 											<a href="https://drive.google.com/file/d/11aco5-_OgTZhx_rhs0WB6xVntEA2vlk0/view?usp=sharing" target="_blank">
-												<img class="icons" width="50" src="assets/icons/cv2.svg" alt="resume icon">
+												<img class="icons" width="50" src="assets/icons/cv2.svg" alt="Résumé (PDF)">
 											</a>
 										</div>
 									</div>
 									<div class="about-info-wrapper d-flex justify-content-between flex-wrap">
 										<div class="icon">
 											<a href="https://www.linkedin.com/in/chris-brum/" target="_blank">
-												<img class="icons" width="50" src="assets/icons/linkedin.svg" alt="email icon">
+												<img class="icons" width="50" src="assets/icons/linkedin.svg" alt="LinkedIn profile">
 											</a>
 										</div>
 									</div>
 									<div class="about-info-wrapper d-flex justify-content-between flex-wrap">
 										<div class="icon">
 											<a href="https://github.com/ChristopherBrum" target="_blank">
-												<img class="icons" width="50" src="assets/icons/github.svg" alt="github icon">
+												<img class="icons" width="50" src="assets/icons/github.svg" alt="GitHub profile">
 											</a>
 										</div>
 									</div>
 									<div class="about-info-wrapper d-flex justify-content-between flex-wrap">
 										<div class="icon">
 											<a href="mailto:christopher.brum@gmail.com" target="_blank">
-												<img class="icons" width="50" src="assets/icons/email.svg" alt="linkedin icon">
+												<img class="icons" width="50" src="assets/icons/email.svg" alt="Email Christopher">
 											</a>
 										</div>
 									</div>
@@ -254,17 +250,20 @@
 									</a>
 								</div>
 								<p>
-									Built remotely with three teammates from different parts of the world, Twine provides an auto-scaling WebSocket infrastructure that deploys under a developer's AWS account, without compromising credentials.
+									WebSockets are hard to scale and easy to drop. Twine solves both. It's an open-source real-time service I co-created with three other engineers across different parts of the world. Twine sits between an application's backend and its users, takes WebSocket traffic off the main servers, scales itself, and makes sure a dropped connection doesn't mean lost data.
 								</p>
 								<p>
-									This infrastructure includes a load-tested pub/sub mechanism that developers access through a secure API, and automatic client connection state recovery. Additionally, it persists all published data as a backup, and gives developers complete control of their data and WebSocket infrastructure.
+									That last part matters for apps where every message counts, like a telehealth chat on spotty clinic Wi-Fi. A client can reconnect up to 24 hours later and receive every message it missed, in order. Recent messages come straight from a Redis cache, and anything older than two minutes is recovered from DynamoDB.
 								</p>
 								<p>
-									Twine drops into existing web applications via the Twine client and server libraries.
+									We load tested Twine to 96,000+ concurrent virtual users over 20 minutes, and it auto-scaled from 1 to 4 servers to handle the load. Getting there meant solving the classic problems of running Socket.IO across many servers: sticky sessions so WebSocket upgrades land on the right server, and a Redis adapter so a message published to one server reaches clients connected to all of them.
+								</p>
+								<p>
+									Twine runs in Docker on Elastic Beanstalk and deploys into the developer's own AWS account with the AWS CLI and CloudFormation, so they keep full control of their infrastructure and their data. It fills the gap between Socket.IO, which is open source but leaves you to build everything yourself, and Ably, which is managed but takes that control away.
 								</p>
 								<p>
 									<i class="note">
-										Technologies Used - TypeScript, Socket.IO, Docker, and AWS (DynamoDB, Elasticache for Redis, EC2, ALB, ELB, CloudFront, S3)
+										Technologies used: TypeScript, Node.js, Express, Socket.IO, Redis, Docker, AWS (Elastic Beanstalk, DynamoDB, ElastiCache, CloudFormation, ALB)
 									</i>
 								</p>
 							</div>
@@ -291,7 +290,7 @@
 												<img 
 													class="slide-img" 
 													src="assets/img/twine-slides/architecture.jpeg" 
-													alt="twines architecture diagram"
+													alt="Diagram of Twine's architecture"
 												>
 											</div>
 										</a>
@@ -304,8 +303,8 @@
 												</p>
 												<img 
 													class="slide-img" 
-													src="assets/img/twine-slides/pub-sub.jpeg" 
-													alt="twines architecture diagram"
+													src="assets/img/twine-slides/pub-sub.jpeg"
+													alt="Diagram of Twine's pub/sub message flow"
 												>
 											</div>
 										</a>
@@ -318,8 +317,8 @@
 												</p>
 												<img 
 													class="slide-img" 
-													src="assets/img/twine-slides/connection-state.jpeg" 
-													alt="twines architecture diagram"
+													src="assets/img/twine-slides/connection-state.jpeg"
+													alt="Diagram of Twine's connection state recovery"
 												>
 											</div>
 										</a>
@@ -332,10 +331,9 @@
 				</div>
 			</section>
 			<!-- Twine End -->
-
 			<!-- LoadUp Start -->
-			<section id="loadup" class="testimonial-area">    
-				<div class="container" >   
+			<section id="loadup" class="testimonial-area">
+				<div class="container" >
 					<div class="testimonial-wrapper">
 						<div class="row">
 							<div class="col-lg-12">
@@ -357,7 +355,7 @@
 								</p>
 								<p>
 									<i class="note">
-										Technologies Used - Ruby on Rails, PostgreSQL, Elasticsearch, Redis, Stripe, HubSpot, Kustomer, Sidekiq, Datadog, AWS
+										Technologies used: Ruby on Rails, PostgreSQL, Elasticsearch, Redis, Stripe, HubSpot, Kustomer, Sidekiq, Datadog, AWS
 									</i>
 								</p>
 							</div>
@@ -381,28 +379,28 @@
 						<div class="col-lg-6 col-md-6 col-sm-12">
 							<div class="single-location mb-30">
 								<div class="location-img">
-									<img src="assets/img/open-source/request-inspect.png" alt="">
+									<img src="assets/img/open-source/request-inspect.png" alt="Request Inspect: a tool for inspecting webhooks and HTTP requests">
 								</div>
 							</div>
 						</div>
 						<div class="col-lg-6 col-md-6 col-sm-12">
 							<div class="single-location mb-30">
 								<div class="location-img">
-									<img src="assets/img/open-source/votevault.png" alt="">
+									<img src="assets/img/open-source/votevault.png" alt="VoteVault: upload, sort, and search registered voter data">
 								</div>
 							</div>
 						</div>
 						<div class="col-lg-6 col-md-6 col-sm-12">
 							<div class="single-location mb-30">
 								<div class="location-img">
-									<img src="assets/img/open-source/plantasia.png" alt="">
+									<img src="assets/img/open-source/plantasia.png" alt="Plantasia: a message board for plant enthusiasts">
 								</div>
 							</div>
 						</div>
 						<div class="col-lg-6 col-md-6 col-sm-12">
 							<div class="single-location mb-30">
 								<div class="location-img">
-									<img src="assets/img/open-source/two-wheeled.png" alt="">
+									<img src="assets/img/open-source/two-wheeled.png" alt="2-Wheeled Buy/Sell: a marketplace for motorcycles and motorcycle parts">
 								</div>
 							</div>
 						</div>
@@ -464,16 +462,16 @@
 											<p class="footer-title">Christopher Brum</p>
 											<div class="footer-social">
 												<a class="icons-2" href="https://drive.google.com/file/d/11aco5-_OgTZhx_rhs0WB6xVntEA2vlk0/view?usp=sharing" target="_blank">
-													<img class="icons" width="50" src="./assets/icons/cv2-2.svg" alt="resume icon">
+													<img class="icons" width="50" src="./assets/icons/cv2-2.svg" alt="Résumé (PDF)">
 												</a>
 												<a class="icons-2" href="https://www.linkedin.com/in/chris-brum/" target="_blank">
-													<img class="icons" width="50" src="./assets/icons/linkedin-2.svg" alt="email icon">
+													<img class="icons" width="50" src="./assets/icons/linkedin-2.svg" alt="LinkedIn profile">
 												</a>
 												<a class="icons-2" href="https://github.com/ChristopherBrum" target="_blank">
-													<img class="icons" width="50" src="./assets/icons/github-2.svg" alt="github icon">
+													<img class="icons" width="50" src="./assets/icons/github-2.svg" alt="GitHub profile">
 												</a>
 												<a class="icons-2" href="mailto:christopher.brum@gmail.com" target="_blank">
-													<img class="icons" width="50" src="./assets/icons/email-2.svg" alt="linkedin icon">
+													<img class="icons" width="50" src="./assets/icons/email-2.svg" alt="Email Christopher">
 												</a>
 											</div>
 										</div>
@@ -501,7 +499,7 @@
 							<div class="row align-items-center">
 								<div class="col-xl-6 col-lg-5">
 									<div class="footer-copy-right">
-										<p>Copyright &copy;2024 | Christopher Brum</p>
+										<p>Copyright &copy;2026 | Christopher Brum | Template by <a href="https://colorlib.com" target="_blank" rel="nofollow noopener">Colorlib</a></p>
 									</div>
 								</div>
 								<div class="col-xl-6 col-lg-7">
@@ -514,8 +512,8 @@
 														<ul>
 															<li><a href="#">Home</a></li>
 															<li><a href="#about">about me</a></li>
+															<li><a href="#twine">twine</a></li>
 															<li><a href="#loadup">loadup</a></li>
-									<li><a href="#twine">twine</a></li>
 															<li><a href="#open-source">open-source</a></li>
 															<li><a href="#contact">Contact</a></li>
 														</ul>
@@ -539,38 +537,13 @@
 
 	<!-- JS here -->
 	<!-- Jquery, Popper, Bootstrap -->
-	<script src="./assets/js/vendor/modernizr-3.5.0.min.js"></script>
 	<script src="./assets/js/vendor/jquery-1.12.4.min.js"></script>
-	<script src="./assets/js/popper.min.js"></script>
-	<script src="./assets/js/bootstrap.min.js"></script>
 
-	<!-- Slick , Owl-Carousel,Mobile Menu-->
-	<script src="./assets/js/owl.carousel.min.js"></script>
+	<!-- Slick, Mobile Menu, scroll animations -->
 	<script src="./assets/js/slick.min.js"></script>
 	<script src="./assets/js/jquery.slicknav.min.js"></script>
-	<script src="./assets/js/jquery.nice-select.min.js"></script>
-
-	<!-- One Page, Animated-HeadLin ,Progress-->
 	<script src="./assets/js/wow.min.js"></script>
-	<script src="./assets/js/animated.headline.js"></script>
-	<script src="./assets/js/jquery.magnific-popup.js"></script>
-	<script src="./assets/js/jquery.barfiller.js"></script>
 
-	<!-- counter , waypoint , Hover Direction -->
-	<script src="./assets/js/jquery.counterup.min.js"></script>
-	<script src="./assets/js/waypoints.min.js"></script>
-	<script src="./assets/js/jquery.countdown.min.js"></script>
-	<script src="./assets/js/hover-direction-snake.min.js"></script>
-
-	<!-- contact js -->
-	<script src="./assets/js/contact.js"></script>
-	<script src="./assets/js/jquery.form.js"></script>
-	<script src="./assets/js/jquery.validate.min.js"></script>
-	<script src="./assets/js/mail-script.js"></script>
-	<script src="./assets/js/jquery.ajaxchimp.min.js"></script>
-
-	<!-- Jquery Plugins, main Jquery -->	
-	<script src="./assets/js/plugins.js"></script>
 	<script src="./assets/js/main.js"></script>
 </body>
 </html>
