@@ -8,11 +8,22 @@ const year = new Date().getFullYear();
     <p class="text-sm text-ink-muted">
       &copy; {year} {SITE.name} &middot; Built with Astro &amp; Tailwind CSS
     </p>
-    <a
-      href="#top"
-      class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary transition hover:text-coral"
-    >
-      Back to top &uarr;
-    </a>
+    <div class="flex items-center gap-5">
+      <button
+        type="button"
+        data-hellmo-toggle
+        aria-pressed="false"
+        class="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 font-mono text-xs text-ink-secondary transition hover:border-coral/50 hover:text-coral"
+      >
+        <span aria-hidden="true">&#x1F4A5;</span>
+        <span data-hellmo-toggle-label>Hellmo Mode</span>
+      </button>
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary transition hover:text-coral"
+      >
+        Back to top &uarr;
+      </a>
+    </div>
   </div>
 </footer>

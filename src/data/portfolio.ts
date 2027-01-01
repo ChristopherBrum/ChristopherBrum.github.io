@@ -1,9 +1,3 @@
-export interface ImpactMetric {
-  value: string;
-  label: string;
-  context: string;
-}
-
 export interface ExperienceHighlight {
   lead: string;
   detail: string;
@@ -51,9 +45,9 @@ export const SITE = {
   name: 'Christopher Brum',
   shortBrand: 'cbrum',
   brandTld: '.dev',
-  role: 'Backend-Leaning Full-Stack Software Engineer',
+  role: 'Software Engineer',
   location: 'Portland, OR',
-  availability: 'Open to Senior Full-Stack & Backend roles',
+  availability: 'Open to new roles',
   url: 'https://cbrum.dev',
   email: 'christopher.brum@gmail.com',
   github: 'https://github.com/ChristopherBrum',
@@ -63,32 +57,9 @@ export const SITE = {
     'https://drive.google.com/file/d/11aco5-_OgTZhx_rhs0WB6xVntEA2vlk0/view?usp=sharing',
   title: 'Christopher Brum | Software Engineer',
   description:
-    'Backend-leaning full-stack software engineer in Portland, OR building production APIs, search infrastructure, real-time systems, and AI-enabled products with Ruby on Rails, TypeScript, Python, and AWS.',
+    'Backend-leaning full-stack software engineer in Portland, OR building production APIs, search infrastructure, real-time systems, and side projects with Ruby on Rails, TypeScript, Python, and AWS.',
   ogImage: 'https://cbrum.dev/images/chris-bw.png',
 };
-
-export const IMPACT_METRICS: ImpactMetric[] = [
-  {
-    value: '90%+',
-    label: 'Customer Booking Traffic',
-    context: 'End-to-end API built in 6 weeks at LoadUp',
-  },
-  {
-    value: '70%+',
-    label: 'Faster Search Queries',
-    context: 'Elasticsearch cluster across tens of millions of records',
-  },
-  {
-    value: '$35M/yr',
-    label: 'Production Revenue Systems',
-    context: 'Stripe, HubSpot & Sidekiq across 152k+ transactions',
-  },
-  {
-    value: '96,000+',
-    label: 'Concurrent WebSocket Users',
-    context: 'Auto-scaling load test on Twine Real-Time',
-  },
-];
 
 export const EXPERIENCE: ExperienceItem[] = [
   {

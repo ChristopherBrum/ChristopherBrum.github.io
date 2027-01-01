@@ -117,3 +117,47 @@ dialog.lightbox-dialog::backdrop {
   background: rgba(6, 7, 9, 0.84);
   backdrop-filter: blur(6px);
 }
+
+@keyframes tail-sway {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.6px);
+  }
+}
+
+.cat-tail-beemo {
+  animation: tail-sway 2.8s ease-in-out infinite;
+}
+
+.cat-tail-helly {
+  animation: tail-sway 2.1s ease-in-out infinite;
+}
+
+body.hellmo-active {
+  cursor: crosshair;
+}
+
+@keyframes hellmo-shake-kf {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  50% {
+    transform: translate3d(3px, -2px, 0);
+  }
+  75% {
+    transform: translate3d(-2px, -1px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hellmo-shake {
+  animation: hellmo-shake-kf 180ms ease-out;
+}

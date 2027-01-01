@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/chris-bw.png';
-import { IMPACT_METRICS, SITE } from '../data/portfolio';
+import { SITE } from '../data/portfolio';
+import CatChaos from './CatChaos.astro';
 ---
 
-<section class="pt-14 pb-16 sm:pt-20 sm:pb-24">
+<section class="pt-14 pb-12 sm:pt-20 sm:pb-16">
   <div class="mx-auto max-w-5xl px-5 sm:px-8">
     <div class="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
       <div>
@@ -13,23 +14,30 @@ import { IMPACT_METRICS, SITE } from '../data/portfolio';
         </p>
 
         <h1 class="mt-4 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
-          Christopher Brum
+          Hey, I'm Christopher.
         </h1>
 
         <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">
-          I build and operate production APIs, search infrastructure, and AI-enabled products end to end.
+          Backend-leaning full-stack engineer who likes owning systems end to end—APIs, search,
+          cloud setup, and whatever side project is currently eating my weekends.
         </p>
 
         <p class="mt-3 max-w-2xl text-base leading-relaxed text-ink-secondary">
-          Most recently Software Engineer III at LoadUp, owning booking and search systems behind
-          $35M/yr in revenue. Previously co-created{' '}
+          Most recently spent two years at{' '}
+          <a
+            href="#loadup"
+            class="font-medium text-ink underline decoration-coral/60 underline-offset-4 transition hover:text-coral"
+          >
+            LoadUp
+          </a>{' '}
+          building booking and search systems on Rails. Before that I co-created{' '}
           <a
             href="#twine"
             class="font-medium text-ink underline decoration-coral/60 underline-offset-4 transition hover:text-coral"
           >
             Twine Real-Time
           </a>{' '}
-          and ran 250+ live coding interviews at Launch School. {SITE.availability}.
+          and ran 250+ live coding interviews at Launch School.
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -43,7 +51,7 @@ import { IMPACT_METRICS, SITE } from '../data/portfolio';
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
             </svg>
-            View Résumé
+            Résumé
           </a>
 
           <a
@@ -98,18 +106,6 @@ import { IMPACT_METRICS, SITE } from '../data/portfolio';
       </div>
     </div>
 
-    <div class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.07] lg:grid-cols-4">
-      {
-        IMPACT_METRICS.map((metric) => (
-          <div class="bg-surface px-5 py-5 sm:px-6">
-            <p class="font-mono text-2xl font-medium tracking-tight text-coral sm:text-3xl">
-              {metric.value}
-            </p>
-            <p class="mt-1.5 text-sm font-semibold text-ink">{metric.label}</p>
-            <p class="mt-1 text-xs leading-relaxed text-ink-muted">{metric.context}</p>
-          </div>
-        ))
-      }
-    </div>
+    <CatChaos />
   </div>
 </section>

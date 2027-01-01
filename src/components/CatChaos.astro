@@ -1,0 +1,520 @@
+---
+// Interactive Beemo (orange cat) & Helly/Hellmo (black cat) + opt-in Hellmo Mode explosion canvas
+---
+
+<div class="mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-white/[0.07] pt-5">
+  <div class="flex flex-wrap items-end gap-5">
+    <!-- Beemo (Orange Cat) -->
+    <div class="relative flex flex-col items-center">
+      <div
+        id="beemo-bubble"
+        role="status"
+        aria-live="polite"
+        class="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md border border-coral/35 bg-surface-elevated px-2.5 py-1 font-mono text-[11px] text-ink opacity-0 shadow-lg transition duration-150"
+      ></div>
+      <button
+        id="beemo-btn"
+        type="button"
+        class="cat-btn group flex flex-col items-center gap-1 rounded-lg px-2 py-1 transition hover:-translate-y-0.5"
+        aria-label="Pet Beemo the orange cat"
+        title="Beemo — click to pet"
+      >
+        <svg
+          width="54"
+          height="46"
+          viewBox="0 0 18 15"
+          shape-rendering="crispEdges"
+          class="cat-sprite overflow-visible"
+          aria-hidden="true"
+        >
+          <!-- Tail -->
+          <g class="cat-tail-beemo">
+            <rect x="14" y="9" width="2" height="1" fill="#FF7A45" />
+            <rect x="15" y="7" width="2" height="2" fill="#FF7A45" />
+            <rect x="16" y="6" width="1" height="1" fill="#D9531E" />
+          </g>
+          <!-- Ears -->
+          <rect x="3" y="1" width="2" height="2" fill="#FF7A45" />
+          <rect x="4" y="2" width="1" height="1" fill="#FFA6B8" />
+          <rect x="10" y="1" width="2" height="2" fill="#FF7A45" />
+          <rect x="10" y="2" width="1" height="1" fill="#FFA6B8" />
+          <!-- Head -->
+          <rect x="3" y="3" width="9" height="5" fill="#FF7A45" />
+          <!-- Tabby forehead stripes -->
+          <rect x="6" y="3" width="1" height="2" fill="#C94B1A" />
+          <rect x="8" y="3" width="1" height="2" fill="#C94B1A" />
+          <!-- Eyes -->
+          <rect x="5" y="5" width="1" height="1" fill="#111317" />
+          <rect x="9" y="5" width="1" height="1" fill="#111317" />
+          <!-- Nose & muzzle -->
+          <rect x="7" y="6" width="1" height="1" fill="#FFA6B8" />
+          <rect x="6" y="7" width="3" height="1" fill="#FFE6D3" />
+          <!-- Body -->
+          <rect x="4" y="8" width="9" height="5" fill="#FF7A45" />
+          <!-- Chest patch & tabby side stripes -->
+          <rect x="6" y="8" width="3" height="4" fill="#FFE6D3" />
+          <rect x="11" y="9" width="2" height="1" fill="#C94B1A" />
+          <rect x="11" y="11" width="2" height="1" fill="#C94B1A" />
+          <!-- Paws -->
+          <rect x="4" y="13" width="2" height="1" fill="#FFE6D3" />
+          <rect x="9" y="13" width="2" height="1" fill="#FFE6D3" />
+        </svg>
+        <span class="font-mono text-[11px] text-ink-muted transition group-hover:text-coral">
+          Beemo
+        </span>
+      </button>
+    </div>
+
+    <!-- Helly / Hellmo (Black Cat) -->
+    <div class="relative flex flex-col items-center">
+      <div
+        id="helly-bubble"
+        role="status"
+        aria-live="polite"
+        class="pointer-events-none absolute -top-9 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-md border border-coral/40 bg-surface-elevated px-2.5 py-1 font-mono text-[11px] text-ink opacity-0 shadow-lg transition duration-150"
+      ></div>
+      <button
+        id="helly-btn"
+        type="button"
+        class="cat-btn group flex flex-col items-center gap-1 rounded-lg px-2 py-1 transition hover:-translate-y-0.5"
+        aria-label="Interact with Helly the black cat"
+        title="Helly (aka Hellmo) — poke at your own risk"
+      >
+        <svg
+          width="54"
+          height="46"
+          viewBox="0 0 18 15"
+          shape-rendering="crispEdges"
+          class="cat-sprite overflow-visible"
+          aria-hidden="true"
+        >
+          <!-- Subtle outline so black cat pops on dark obsidian -->
+          <g class="cat-tail-helly">
+            <rect x="1" y="7" width="1" height="3" fill="#3A4050" />
+            <rect x="2" y="9" width="2" height="1" fill="#181A22" />
+            <rect x="1" y="6" width="2" height="2" fill="#181A22" />
+          </g>
+          <!-- Silhouette border -->
+          <rect x="5" y="1" width="2" height="2" fill="#3A4050" />
+          <rect x="12" y="1" width="2" height="2" fill="#3A4050" />
+          <rect x="5" y="3" width="9" height="5" fill="#3A4050" />
+          <rect x="4" y="8" width="10" height="6" fill="#3A4050" />
+          <!-- Black fur fill -->
+          <rect x="6" y="1" width="1" height="2" fill="#12141A" />
+          <rect x="12" y="1" width="1" height="2" fill="#12141A" />
+          <rect x="6" y="3" width="7" height="5" fill="#12141A" />
+          <rect x="5" y="8" width="8" height="5" fill="#12141A" />
+          <!-- Inner ears -->
+          <rect x="6" y="2" width="1" height="1" fill="#2A2E3B" />
+          <rect x="12" y="2" width="1" height="1" fill="#2A2E3B" />
+          <!-- Eyes (amber -> fiery coral-red in Hellmo Mode) -->
+          <rect id="helly-eye-l" x="7" y="5" width="1" height="1" fill="#FBBF24" />
+          <rect id="helly-eye-r" x="11" y="5" width="1" height="1" fill="#FBBF24" />
+          <!-- Tiny nose -->
+          <rect x="9" y="6" width="1" height="1" fill="#4B5263" />
+          <!-- Paws -->
+          <rect x="6" y="13" width="2" height="1" fill="#12141A" />
+          <rect x="11" y="13" width="2" height="1" fill="#12141A" />
+        </svg>
+        <span
+          id="helly-label"
+          class="font-mono text-[11px] text-ink-muted transition group-hover:text-coral"
+        >
+          Helly
+        </span>
+      </button>
+    </div>
+
+    <p class="hidden pb-1.5 font-mono text-xs text-ink-muted sm:block">
+      &larr; say hi to Beemo &amp; Helly
+    </p>
+  </div>
+
+  <button
+    type="button"
+    data-hellmo-toggle
+    aria-pressed="false"
+    class="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-surface px-3 py-1.5 font-mono text-xs font-medium text-ink-secondary transition hover:border-coral/50 hover:text-coral"
+  >
+    <span aria-hidden="true">&#x1F4A5;</span>
+    <span data-hellmo-toggle-label>Hellmo Mode</span>
+  </button>
+</div>
+
+<script>
+  interface Particle {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    size: number;
+    color: string;
+    alpha: number;
+    decay: number;
+    gravity: number;
+    kind: 'spark' | 'smoke' | 'ring' | 'heart' | 'text';
+    text?: string;
+    radius?: number;
+    maxRadius?: number;
+  }
+
+  const canvas = document.getElementById('hellmo-canvas') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d');
+  const beemoBtn = document.getElementById('beemo-btn');
+  const hellyBtn = document.getElementById('helly-btn');
+  const beemoBubble = document.getElementById('beemo-bubble');
+  const hellyBubble = document.getElementById('helly-bubble');
+  const hellyLabel = document.getElementById('helly-label');
+  const hellyEyeL = document.getElementById('helly-eye-l');
+  const hellyEyeR = document.getElementById('helly-eye-r');
+  const hud = document.getElementById('hellmo-hud');
+  const countEl = document.getElementById('hellmo-count');
+  const calmBtn = document.getElementById('hellmo-calm-btn');
+  const toggleBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hellmo-toggle]'));
+  const mainEl = document.getElementById('main-content');
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let hellmoActive = false;
+  let explosionCount = 0;
+  let beemoIdx = 0;
+  let hellyPokes = 0;
+  let rafId = 0;
+  const particles: Particle[] = [];
+
+  const beemoCalmLines = [
+    'mrrp!',
+    '*purrs loudly*',
+    'got snacks?',
+    'knocking over your mug',
+    '10/10 scratches',
+  ];
+  const beemoChaosLines = [
+    'helly pls',
+    'i just wanted snacks',
+    'this is fine',
+    'why is everything exploding',
+  ];
+  const comicPops = ['BOOM', 'MEOW', '*CRASH*', 'HELLMO', 'POW!'];
+
+  let beemoTimer = 0;
+  let hellyTimer = 0;
+
+  function showBubble(el: HTMLElement | null, text: string, isBeemo: boolean) {
+    if (!el) return;
+    el.textContent = text;
+    el.classList.remove('opacity-0');
+    el.classList.add('opacity-100');
+    if (isBeemo) {
+      window.clearTimeout(beemoTimer);
+      beemoTimer = window.setTimeout(() => {
+        el.classList.add('opacity-0');
+        el.classList.remove('opacity-100');
+      }, 2100);
+    } else {
+      window.clearTimeout(hellyTimer);
+      hellyTimer = window.setTimeout(() => {
+        el.classList.add('opacity-0');
+        el.classList.remove('opacity-100');
+      }, 2300);
+    }
+  }
+
+  function resizeCanvas() {
+    if (!canvas || !ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function startLoop() {
+    if (rafId || !ctx || !canvas) return;
+    const tick = () => {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        if (p.kind === 'ring') {
+          p.radius = (p.radius || 4) + 5.5;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.975;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+
+        if (p.kind === 'smoke') {
+          p.size += 0.35;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === 'text' && p.text) {
+          ctx.font = '700 13px "JetBrains Mono", ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = p.color;
+          ctx.fillText(p.text, p.x, p.y);
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        }
+
+        ctx.restore();
+      }
+
+      if (particles.length > 0) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        rafId = 0;
+      }
+    };
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function spawnPurrSparkles(x: number, y: number) {
+    const colors = ['#FF7A45', '#FFA57D', '#FFE6D3', '#FBBF24'];
+    for (let i = 0; i < 12; i++) {
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+      const speed = 1.4 + Math.random() * 2.4;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size: 3 + Math.floor(Math.random() * 3),
+        color: colors[i % colors.length],
+        alpha: 1,
+        decay: 0.028 + Math.random() * 0.015,
+        gravity: 0.04,
+        kind: 'spark',
+      });
+    }
+    startLoop();
+  }
+
+  function triggerShake() {
+    if (prefersReducedMotion || !mainEl) return;
+    mainEl.classList.remove('hellmo-shake');
+    void mainEl.offsetWidth;
+    mainEl.classList.add('hellmo-shake');
+  }
+
+  function spawnExplosion(x: number, y: number, countExplosion = true) {
+    if (countExplosion) {
+      explosionCount += 1;
+      if (countEl) countEl.textContent = String(explosionCount);
+    }
+
+    // Expanding shockwave ring
+    particles.push({
+      x,
+      y,
+      vx: 0,
+      vy: 0,
+      size: 0,
+      radius: 6,
+      color: '#FF7A45',
+      alpha: 0.9,
+      decay: 0.05,
+      gravity: 0,
+      kind: 'ring',
+    });
+
+    // Smoke puffs
+    for (let i = 0; i < 7; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.6 + Math.random() * 1.6;
+      particles.push({
+        x: x + (Math.random() - 0.5) * 12,
+        y: y + (Math.random() - 0.5) * 12,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.5,
+        size: 6 + Math.random() * 6,
+        color: i % 2 === 0 ? 'rgba(62, 68, 82, 0.7)' : 'rgba(92, 54, 42, 0.55)',
+        alpha: 0.65,
+        decay: 0.02,
+        gravity: -0.025,
+        kind: 'smoke',
+      });
+    }
+
+    // Pixel fire & coral embers
+    const emberPalette = ['#FFF3B0', '#FFB703', '#FF7A45', '#FF4D1A', '#FF6226'];
+    const sparkTotal = prefersReducedMotion ? 14 : 30;
+    for (let i = 0; i < sparkTotal; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2.2 + Math.random() * 6.2;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.1,
+        size: Math.random() > 0.45 ? 4 : 6,
+        color: emberPalette[i % emberPalette.length],
+        alpha: 1,
+        decay: 0.018 + Math.random() * 0.018,
+        gravity: 0.14,
+        kind: 'spark',
+      });
+    }
+
+    // Occasional comic callout
+    if (explosionCount === 1 || Math.random() < 0.45) {
+      particles.push({
+        x,
+        y: y - 12,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: -1.6,
+        size: 12,
+        color: '#FFF3B0',
+        alpha: 1,
+        decay: 0.022,
+        gravity: 0,
+        kind: 'text',
+        text: comicPops[Math.floor(Math.random() * comicPops.length)],
+      });
+    }
+
+    triggerShake();
+    startLoop();
+  }
+
+  function setHellmoMode(active: boolean) {
+    hellmoActive = active;
+    document.body.classList.toggle('hellmo-active', active);
+
+    if (hellyEyeL && hellyEyeR) {
+      const eyeColor = active ? '#FF4D1A' : '#FBBF24';
+      hellyEyeL.setAttribute('fill', eyeColor);
+      hellyEyeR.setAttribute('fill', eyeColor);
+    }
+
+    if (hellyLabel) {
+      hellyLabel.textContent = active ? 'Hellmo' : 'Helly';
+      hellyLabel.classList.toggle('text-coral', active);
+    }
+
+    if (hud) {
+      hud.classList.toggle('hidden', !active);
+      hud.classList.toggle('flex', active);
+    }
+
+    toggleBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(active));
+      const label = btn.querySelector('[data-hellmo-toggle-label]');
+      if (label) label.textContent = active ? 'Hellmo Mode: ON' : 'Hellmo Mode';
+      btn.classList.toggle('border-coral', active);
+      btn.classList.toggle('bg-coral/15', active);
+      btn.classList.toggle('text-coral', active);
+    });
+
+    if (!active) {
+      hellyPokes = 0;
+      showBubble(hellyBubble, '*goes back to napping*', false);
+    }
+  }
+
+  beemoBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const rect = beemoBtn.getBoundingClientRect();
+    const lines = hellmoActive ? beemoChaosLines : beemoCalmLines;
+    showBubble(beemoBubble, lines[beemoIdx % lines.length], true);
+    beemoIdx += 1;
+    spawnPurrSparkles(rect.left + rect.width / 2, rect.top + 8);
+  });
+
+  hellyBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const rect = hellyBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + 14;
+
+    if (hellmoActive) {
+      showBubble(hellyBubble, 'CHAOS!!', false);
+      spawnExplosion(cx, cy);
+      window.setTimeout(
+        () => spawnExplosion(Math.min(window.innerWidth - 80, cx + 150), Math.max(90, cy - 90)),
+        120,
+      );
+      window.setTimeout(
+        () => spawnExplosion(Math.max(80, cx - 120), Math.max(90, cy - 60)),
+        240,
+      );
+      return;
+    }
+
+    hellyPokes += 1;
+    if (hellyPokes === 1) {
+      showBubble(hellyBubble, '...', false);
+      spawnPurrSparkles(cx, cy);
+    } else if (hellyPokes === 2) {
+      showBubble(hellyBubble, "don't push it.", false);
+      spawnExplosion(cx, cy, false);
+    } else {
+      showBubble(hellyBubble, 'ok you asked for it', false);
+      setHellmoMode(true);
+      spawnExplosion(cx, cy);
+    }
+  });
+
+  toggleBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !hellmoActive;
+      setHellmoMode(next);
+      if (next) {
+        const rect = hellyBtn?.getBoundingClientRect();
+        showBubble(hellyBubble, 'unleashed.', false);
+        spawnExplosion(
+          rect ? rect.left + rect.width / 2 : window.innerWidth / 2,
+          rect ? rect.top + 14 : window.innerHeight / 3,
+        );
+      }
+    });
+  });
+
+  calmBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setHellmoMode(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!hellmoActive) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button, input, dialog')) return;
+    spawnExplosion(event.clientX, event.clientY);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && hellmoActive) {
+      setHellmoMode(false);
+    }
+  });
+</script>
