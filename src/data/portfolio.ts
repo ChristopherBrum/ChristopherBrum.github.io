@@ -11,6 +11,7 @@ export interface ExperienceLink {
 export interface ExperienceItem {
   id: string;
   company: string;
+  companyDescription: string;
   role: string;
   period: string;
   summary: string;
@@ -65,10 +66,12 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'loadup',
     company: 'LoadUp',
+    companyDescription:
+      'Nationwide on-demand moving and junk-removal logistics platform matching customers with local service providers.',
     role: 'Software Engineer III',
     period: 'Aug 2024 – Sep 2026',
     summary:
-      'Owned core revenue, search, and customer booking infrastructure on a nationwide moving and junk-removal logistics platform built on Ruby on Rails.',
+      'Owned core revenue, search, and customer booking infrastructure on the Ruby on Rails platform.',
     highlights: [
       {
         lead: 'Booking API (0 → 90%+ customer traffic):',
@@ -109,10 +112,12 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'twine',
     company: 'Twine Real-Time',
+    companyDescription:
+      'Open-source, self-hosted WebSocket infrastructure service for real-time web applications.',
     role: 'Software Engineer & Co-Creator',
     period: '2023 – 2024',
     summary:
-      'Co-created an open-source, auto-scaling WebSocket infrastructure service that sits between an application backend and its users—offloading stateful connections while letting teams deploy inside their own AWS account.',
+      'Co-created an auto-scaling real-time service that sits between an application backend and its users—offloading stateful connections inside the team’s own AWS account.',
     highlights: [
       {
         lead: 'Multi-node Socket.IO scaling (20–40% → 2–4% failure rate):',
@@ -152,10 +157,12 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'launch-school',
     company: 'Launch School',
+    companyDescription:
+      'Mastery-based, fundamentals-first software engineering school built by working engineers.',
     role: 'Software Engineering TA',
     period: '2022 – 2023',
     summary:
-      'Evaluated and mentored full-stack engineering students through a mastery-based, fundamentals-first backend and JavaScript curriculum.',
+      'Evaluated and mentored full-stack engineering students across Ruby, JavaScript, SQL, and backend web architecture.',
     highlights: [
       {
         lead: '250+ live coding interviews:',
@@ -169,6 +176,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       },
     ],
     stack: ['Ruby', 'JavaScript', 'PostgreSQL', 'Technical Mentoring', 'Code Review'],
+    links: [{ label: 'launchschool.com', href: 'https://launchschool.com' }],
   },
 ];
 

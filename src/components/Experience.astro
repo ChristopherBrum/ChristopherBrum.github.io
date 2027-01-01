@@ -57,6 +57,9 @@ const twineDiagrams = [
               </p>
               <h3 class="mt-2 font-display text-2xl font-bold text-ink">{item.company}</h3>
               <p class="mt-1 text-sm font-medium text-coral">{item.role}</p>
+              <p class="mt-2.5 text-xs leading-relaxed text-ink-muted">
+                {item.companyDescription}
+              </p>
 
               {item.links && item.links.length > 0 && (
                 <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 md:flex-col md:items-start">
