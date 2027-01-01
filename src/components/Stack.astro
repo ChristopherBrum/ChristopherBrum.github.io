@@ -1,0 +1,33 @@
+---
+import { STACK_CATEGORIES } from '../data/portfolio';
+---
+
+<section id="stack" class="section-divider scroll-mt-20 py-20 sm:py-24">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs font-medium tracking-[0.14em] text-coral uppercase">
+        03 / Stack &amp; Capabilities
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        Tools I reach for in production
+      </h2>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        STACK_CATEGORIES.map((category) => (
+          <div class="surface-card rounded-2xl p-6">
+            <h3 class="font-mono text-xs font-medium tracking-[0.12em] text-coral uppercase">
+              {category.title}
+            </h3>
+            <ul class="mt-4 space-y-2.5">
+              {category.items.map((item) => (
+                <li class="text-sm leading-snug text-ink-secondary">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

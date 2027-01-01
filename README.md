@@ -1,35 +1,23 @@
-# Christopher Brum, Software Engineer
+# cbrum.dev
 
-Source for my portfolio site, [cbrum.dev](https://cbrum.dev/).
+Personal portfolio site for Christopher Brum, built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com) and deployed to GitHub Pages at [cbrum.dev](https://cbrum.dev).
 
-## About Me
+## Local Development
 
-I'm a backend-leaning full-stack software engineer in Portland, OR. I build and run production systems with Ruby on Rails, TypeScript, Node.js, and AWS, and I like owning them end to end, from architecture and implementation through testing, deployment, and monitoring.
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # production build to ./dist
+npm run preview  # preview production build locally
+```
 
-## Experience
+## Updating Content
 
-### LoadUp, Software Engineer III (2024 to 2026)
+- All copy, experience entries, projects, stack categories, and links live in [`src/data/portfolio.ts`](src/data/portfolio.ts).
+- **Résumé:** Update `SITE.resumeUrl` in `src/data/portfolio.ts`, or drop a `resume.pdf` into `public/resume.pdf` and set `resumeUrl: '/resume.pdf'`.
 
-I owned and built several of the systems that customers and revenue run through on a nationwide logistics platform's Rails app. Highlights:
+## Deploying via GitHub Pages
 
-- Built the booking API end to end in 6 weeks; it now handles 90%+ of customer traffic on a site with roughly 10,000 visits a day
-- Cut common search query times by 70%+ by implementing Elasticsearch and reindexing tens of millions of records into a dedicated Bonsai cluster
-- Maintained the Stripe, HubSpot, and Sidekiq systems behind $35M in annual revenue across 152,000+ transactions
+This repository includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) and preserves the custom domain via [`public/CNAME`](public/CNAME).
 
-### Twine, Software Engineer and Co-Creator (2023 to 2024)
-
-[Twine](https://twine-realtime.github.io) is an open-source, auto-scaling WebSocket service I co-created with three other engineers. It deploys into a developer's own AWS account, was load tested to 96,000+ concurrent virtual users, and lets clients reconnect up to 24 hours later without losing a message. Built with TypeScript, Node.js, Socket.IO, Redis, Docker, and AWS.
-
-## Projects
-
-- [Snake Brains](https://github.com/ChristopherBrum/snake-brains): a post-apocalyptic twist on Snake. [Play it here.](https://cbrum.dev/snake-brains/)
-- [Request Inspect](https://github.com/LeeyaD/request_inspect): a real-time tool for capturing and inspecting webhook requests, built with React, Node.js, Express, and MongoDB.
-- [Plantasia](https://github.com/ChristopherBrum/Plantasia): a message board for plant lovers, built with Ruby, Sinatra, and PostgreSQL.
-
-## Get in Touch
-
-Reach me by [email](mailto:christopher.brum@gmail.com) or on [LinkedIn](https://www.linkedin.com/in/chris-brum/).
-
-## About This Repo
-
-A static site served by GitHub Pages from `main`, based on a [Colorlib](https://colorlib.com) template.
+When merging this Astro redesign into `main` for the first time, switch **Settings → Pages → Build and deployment → Source** from **Deploy from a branch** to **GitHub Actions**. Subsequent pushes to `main` will build and publish `cbrum.dev` automatically.

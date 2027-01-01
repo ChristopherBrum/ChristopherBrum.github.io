@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #0b0c0e;
+  --color-surface: #121418;
+  --color-surface-elevated: #171a20;
+  --color-surface-subtle: #1d2129;
+
+  --color-ink: #f4f5f7;
+  --color-ink-secondary: #a5acb8;
+  --color-ink-muted: #767d8b;
+
+  --color-coral: #ff7a45;
+  --color-coral-strong: #ff6226;
+  --color-coral-soft: #ffa57d;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    background-image: radial-gradient(
+      ellipse 75% 42% at 50% -6%,
+      rgba(255, 122, 69, 0.085),
+      transparent 72%
+    );
+    background-repeat: no-repeat;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-coral);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: rgba(255, 122, 69, 0.28);
+    color: #ffffff;
+  }
+}
+
+.section-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.surface-card {
+  background: linear-gradient(180deg, rgba(23, 26, 32, 0.72) 0%, rgba(18, 20, 24, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.surface-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  color: var(--color-ink-secondary);
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+}
+
+dialog.lightbox-dialog {
+  margin: auto;
+  max-width: min(94vw, 1200px);
+  max-height: 92vh;
+  background: #121418;
+  color: #f4f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+}
+
+dialog.lightbox-dialog::backdrop {
+  background: rgba(6, 7, 9, 0.84);
+  backdrop-filter: blur(6px);
+}

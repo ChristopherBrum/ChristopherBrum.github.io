@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE.title, description = SITE.description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href;
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  jobTitle: SITE.role,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  image: SITE.ogImage,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Portland',
+    addressRegion: 'OR',
+    addressCountry: 'US',
+  },
+  sameAs: [SITE.github, SITE.linkedin],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0B0C0E" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={SITE.ogImage} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={SITE.ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  </head>
+  <body id="top" class="text-ink selection:bg-coral/30 selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-coral focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
+    >
+      Skip to main content
+    </a>
+
+    <slot />
+
+    <dialog id="image-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-caption">
+      <div class="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
+        <p id="lightbox-caption" class="text-sm font-medium text-ink-secondary"></p>
+        <button
+          id="lightbox-close"
+          type="button"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-ink-secondary transition hover:border-white/25 hover:text-ink"
+          aria-label="Close expanded image"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="max-h-[calc(92vh-3.75rem)] overflow-auto p-4 sm:p-6">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="mx-auto max-h-[80vh] w-auto rounded-lg object-contain"
+        />
+      </div>
+    </dialog>
+
+    <script>
+      const dialog = document.getElementById('image-lightbox') as HTMLDialogElement | null;
+      const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const closeBtn = document.getElementById('lightbox-close');
+
+      document.addEventListener('click', (event) => {
+        const trigger = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-lightbox-src]');
+        if (!trigger || !dialog || !lightboxImg || !lightboxCaption) return;
+
+        const src = trigger.dataset.lightboxSrc;
+        const alt = trigger.dataset.lightboxAlt || '';
+        const caption = trigger.dataset.lightboxCaption || alt;
+        const lightCanvas = trigger.dataset.lightboxCanvas === 'light';
+
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightboxImg.classList.toggle('bg-white', lightCanvas);
+        lightboxImg.classList.toggle('p-3', lightCanvas);
+        lightboxCaption.textContent = caption;
+        dialog.showModal();
+      });
+
+      closeBtn?.addEventListener('click', () => dialog?.close());
+
+      dialog?.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+    </script>
+  </body>
+</html>

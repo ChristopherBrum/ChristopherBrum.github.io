@@ -1,0 +1,18 @@
+---
+import { SITE } from '../data/portfolio';
+const year = new Date().getFullYear();
+---
+
+<footer class="section-divider py-10">
+  <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
+    <p class="text-sm text-ink-muted">
+      &copy; {year} {SITE.name} &middot; Built with Astro &amp; Tailwind CSS
+    </p>
+    <a
+      href="#top"
+      class="inline-flex items-center gap-1.5 font-mono text-xs text-ink-secondary transition hover:text-coral"
+    >
+      Back to top &uarr;
+    </a>
+  </div>
+</footer>
