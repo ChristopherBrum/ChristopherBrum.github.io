@@ -35,7 +35,7 @@ const personJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0B0C0E" />
+    <meta name="theme-color" content="#0A0A0B" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -54,17 +54,17 @@ const personJsonLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
 
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
-  <body id="top" class="text-ink selection:bg-coral/30 selection:text-white">
+  <body id="top" class="text-ink">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-coral focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-canvas"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-coral focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-canvas"
     >
-      Skip to main content
+      SKIP TO MAIN CONTENT
     </a>
 
     <slot />
@@ -77,45 +77,43 @@ const personJsonLd = {
 
     <div
       id="hellmo-hud"
-      class="fixed right-4 bottom-4 z-50 hidden items-center gap-3 rounded-xl border border-coral/40 bg-surface/95 px-3.5 py-2.5 font-mono text-xs text-ink shadow-[0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-md"
+      class="fixed right-4 bottom-4 z-50 hidden items-center gap-3 border border-coral bg-canvas px-3.5 py-2 font-mono text-xs text-ink"
       role="status"
       aria-live="polite"
     >
-      <span class="flex items-center gap-1.5">
+      <span class="flex items-center gap-2">
         <span aria-hidden="true">&#x1F4A5;</span>
-        <span class="font-semibold text-coral">Hellmo Mode</span>
-        <span class="hidden text-ink-muted sm:inline">&middot; click anywhere</span>
-        <span id="hellmo-count" class="rounded bg-white/8 px-1.5 py-0.5 text-[11px] text-ink">0</span>
+        <span class="font-semibold text-coral uppercase">Hellmo Mode</span>
+        <span class="hidden text-ink-muted sm:inline">// click anywhere</span>
+        <span id="hellmo-count" class="border border-white/20 px-1.5 py-0.5 text-[11px] text-ink">0</span>
       </span>
       <button
         id="hellmo-calm-btn"
         type="button"
-        class="rounded-md border border-white/15 bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink-secondary transition hover:border-white/30 hover:text-ink"
+        class="border border-white/25 bg-canvas px-2.5 py-1 text-[11px] font-medium text-ink-secondary uppercase transition hover:border-coral hover:text-coral"
       >
         Calm down
       </button>
     </div>
 
     <dialog id="image-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-caption">
-      <div class="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
-        <p id="lightbox-caption" class="text-sm font-medium text-ink-secondary"></p>
+      <div class="flex items-center justify-between gap-4 border-b border-white/15 px-5 py-3">
+        <p id="lightbox-caption" class="font-mono text-xs text-ink-secondary"></p>
         <button
           id="lightbox-close"
           type="button"
-          class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-ink-secondary transition hover:border-white/25 hover:text-ink"
+          class="inline-flex h-8 w-8 items-center justify-center border border-white/20 font-mono text-xs text-ink-secondary transition hover:border-coral hover:text-coral"
           aria-label="Close expanded image"
         >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-          </svg>
+          &times;
         </button>
       </div>
-      <div class="max-h-[calc(92vh-3.75rem)] overflow-auto p-4 sm:p-6">
+      <div class="max-h-[calc(92vh-3.5rem)] overflow-auto p-4 sm:p-6">
         <img
           id="lightbox-img"
           src=""
           alt=""
-          class="mx-auto max-h-[80vh] w-auto rounded-lg object-contain"
+          class="mx-auto max-h-[80vh] w-auto object-contain"
         />
       </div>
     </dialog>

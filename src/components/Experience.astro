@@ -8,21 +8,21 @@ import { EXPERIENCE } from '../data/portfolio';
 const twineDiagrams = [
   {
     id: 'architecture',
-    tab: 'AWS Architecture',
+    tab: '01 AWS Architecture',
     caption: 'Containerized Socket.IO cluster on Elastic Beanstalk with ALB sticky sessions, ElastiCache Redis, and DynamoDB.',
     image: archImg,
     alt: 'Twine final AWS architecture diagram',
   },
   {
     id: 'pub-sub',
-    tab: 'Pub/Sub Scaling',
+    tab: '02 Pub/Sub Scaling',
     caption: 'Cross-node message fan-out with the Redis adapter so messages published to one server reach clients on every node.',
     image: pubSubImg,
     alt: 'Twine pub/sub scaling architecture diagram',
   },
   {
     id: 'recovery',
-    tab: '24h State Recovery',
+    tab: '03 24h State Recovery',
     caption: 'Tiered connection recovery replaying missed messages from Redis (<2 min) and DynamoDB (>2 min) in order.',
     image: connStateImg,
     alt: 'Twine real-time connection state recovery diagram',
@@ -30,130 +30,132 @@ const twineDiagrams = [
 ];
 ---
 
-<section id="experience" class="section-divider scroll-mt-20 py-20 sm:py-24">
+<section id="experience" class="section-rule scroll-mt-16 py-20 sm:py-24">
   <div class="mx-auto max-w-5xl px-5 sm:px-8">
-    <div class="max-w-2xl">
-      <p class="font-mono text-xs font-medium tracking-[0.14em] text-coral uppercase">
-        01 / Work
-      </p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        Where I've worked
-      </h2>
+    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+      <div>
+        <p class="font-mono text-xs font-medium tracking-[0.14em] text-coral uppercase">
+          01 // Work
+        </p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-[-0.035em] text-ink sm:text-4xl">
+          Where I've worked
+        </h2>
+      </div>
     </div>
 
-    <div class="mt-12 space-y-8">
+    <div class="mt-12 divide-y divide-white/12 border-t border-white/12">
       {
         EXPERIENCE.map((item) => (
-          <article id={item.id} class="surface-card scroll-mt-24 rounded-2xl p-6 sm:p-8">
-            <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
-              <div>
-                <h3 class="font-display text-2xl font-bold text-ink">{item.company}</h3>
-                <p class="mt-0.5 text-base font-medium text-coral">{item.role}</p>
-              </div>
-              <p class="font-mono text-xs tracking-wide text-ink-muted uppercase">{item.period}</p>
-            </div>
+          <article
+            id={item.id}
+            class="grid scroll-mt-20 gap-6 py-10 md:grid-cols-[240px_1fr] md:gap-12 sm:py-12"
+          >
+            <!-- Left architectural meta column -->
+            <div class="min-w-0">
+              <p class="font-mono text-xs tracking-[0.06em] text-ink-muted uppercase">
+                {item.period}
+              </p>
+              <h3 class="mt-2 font-display text-2xl font-bold text-ink">{item.company}</h3>
+              <p class="mt-1 text-sm font-medium text-coral">{item.role}</p>
 
-            <p class="mt-4 max-w-3xl text-base leading-relaxed text-ink-secondary">{item.summary}</p>
-
-            <ul class="mt-5 space-y-3">
-              {item.highlights.map((highlight) => (
-                <li class="flex gap-3 text-sm leading-relaxed text-ink-secondary sm:text-[0.95rem]">
-                  <span
-                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    <strong class="font-semibold text-ink">{highlight.lead}</strong>{' '}
-                    {highlight.detail}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <ul class="mt-6 flex flex-wrap gap-2" aria-label={`${item.company} technologies`}>
-              {item.stack.map((tech) => (
-                <li class="tech-tag">{tech}</li>
-              ))}
-            </ul>
-
-            {item.links && item.links.length > 0 && (
-              <div class="mt-6 flex flex-wrap items-center gap-5 border-t border-white/[0.07] pt-5">
-                {item.links.map((link) => (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-coral transition hover:text-coral-soft"
-                  >
-                    {link.label}
-                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M7 7h10v10" />
-                    </svg>
-                  </a>
-                ))}
-              </div>
-            )}
-
-            {item.id === 'twine' && (
-              <div class="mt-8 border-t border-white/[0.07] pt-6" data-twine-tabs>
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                  <div
-                    role="tablist"
-                    aria-label="Twine architecture diagrams"
-                    class="inline-flex flex-wrap gap-1.5 rounded-lg border border-white/[0.08] bg-canvas p-1"
-                  >
-                    {twineDiagrams.map((diagram, index) => (
-                      <button
-                        type="button"
-                        role="tab"
-                        id={`twine-tab-${diagram.id}`}
-                        aria-selected={index === 0 ? 'true' : 'false'}
-                        aria-controls={`twine-panel-${diagram.id}`}
-                        data-tab-target={diagram.id}
-                        class={`rounded-md px-3 py-1.5 text-xs font-medium transition ${
-                          index === 0
-                            ? 'bg-coral text-canvas font-semibold'
-                            : 'text-ink-secondary hover:text-ink'
-                        }`}
-                      >
-                        {diagram.tab}
-                      </button>
-                    ))}
-                  </div>
-                  <p class="font-mono text-xs text-ink-muted">Click diagram to zoom</p>
-                </div>
-
-                <div class="mt-4">
-                  {twineDiagrams.map((diagram, index) => (
-                    <div
-                      role="tabpanel"
-                      id={`twine-panel-${diagram.id}`}
-                      aria-labelledby={`twine-tab-${diagram.id}`}
-                      data-tab-panel={diagram.id}
-                      class={index === 0 ? '' : 'hidden'}
+              {item.links && item.links.length > 0 && (
+                <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 md:flex-col md:items-start">
+                  {item.links.map((link) => (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="brutal-link font-mono text-xs tracking-[0.06em] uppercase"
                     >
-                      <button
-                        type="button"
-                        data-lightbox-src={diagram.image.src}
-                        data-lightbox-alt={diagram.alt}
-                        data-lightbox-caption={`Twine Real-Time — ${diagram.tab}: ${diagram.caption}`}
-                        data-lightbox-canvas="light"
-                        class="group block w-full overflow-hidden rounded-xl border border-white/10 bg-white p-2.5 text-left transition hover:border-coral/50 sm:p-4"
-                      >
-                        <Image
-                          src={diagram.image}
-                          alt={diagram.alt}
-                          widths={[640, 1200]}
-                          sizes="(max-width: 768px) 100vw, 880px"
-                          class="mx-auto max-h-[420px] w-full rounded-lg object-contain transition duration-300 group-hover:scale-[1.01]"
-                        />
-                      </button>
-                      <p class="mt-3 text-sm text-ink-secondary">{diagram.caption}</p>
-                    </div>
+                      {link.label} &nearr;
+                    </a>
                   ))}
                 </div>
-              </div>
-            )}
+              )}
+            </div>
+
+            <!-- Right floating editorial column -->
+            <div class="min-w-0">
+              <p class="text-base leading-relaxed text-ink">{item.summary}</p>
+
+              <ul class="mt-5 space-y-3">
+                {item.highlights.map((highlight) => (
+                  <li class="flex gap-3 text-sm leading-relaxed text-ink-secondary sm:text-[0.95rem]">
+                    <span class="font-mono text-coral select-none" aria-hidden="true">&mdash;</span>
+                    <span>
+                      <strong class="font-semibold text-ink">{highlight.lead}</strong>{' '}
+                      {highlight.detail}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <p class="mt-6 font-mono text-xs leading-relaxed text-ink-muted">
+                <span class="text-ink-secondary uppercase">Stack //</span>{' '}
+                {item.stack.join(' / ')}
+              </p>
+
+              {item.id === 'twine' && (
+                <div class="mt-8 border-t border-white/10 pt-6" data-twine-tabs>
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div
+                      role="tablist"
+                      aria-label="Twine architecture diagrams"
+                      class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-white/10 pb-2"
+                    >
+                      {twineDiagrams.map((diagram, index) => (
+                        <button
+                          type="button"
+                          role="tab"
+                          id={`twine-tab-${diagram.id}`}
+                          aria-selected={index === 0 ? 'true' : 'false'}
+                          aria-controls={`twine-panel-${diagram.id}`}
+                          data-tab-target={diagram.id}
+                          class={`border-b-2 pb-1 font-mono text-xs tracking-[0.04em] uppercase transition ${
+                            index === 0
+                              ? 'border-coral text-coral font-semibold'
+                              : 'border-transparent text-ink-muted hover:text-ink'
+                          }`}
+                        >
+                          {diagram.tab}
+                        </button>
+                      ))}
+                    </div>
+                    <p class="font-mono text-[11px] text-ink-muted uppercase">Click to expand</p>
+                  </div>
+
+                  <div class="mt-4">
+                    {twineDiagrams.map((diagram, index) => (
+                      <div
+                        role="tabpanel"
+                        id={`twine-panel-${diagram.id}`}
+                        aria-labelledby={`twine-tab-${diagram.id}`}
+                        data-tab-panel={diagram.id}
+                        class={index === 0 ? '' : 'hidden'}
+                      >
+                        <button
+                          type="button"
+                          data-lightbox-src={diagram.image.src}
+                          data-lightbox-alt={diagram.alt}
+                          data-lightbox-caption={`Twine Real-Time — ${diagram.tab}: ${diagram.caption}`}
+                          data-lightbox-canvas="light"
+                          class="group block w-full overflow-hidden border border-white/15 bg-white p-2.5 text-left transition hover:border-coral sm:p-4"
+                        >
+                          <Image
+                            src={diagram.image}
+                            alt={diagram.alt}
+                            widths={[640, 1200]}
+                            sizes="(max-width: 768px) 100vw, 720px"
+                            class="mx-auto max-h-[380px] w-full object-contain transition duration-300 group-hover:scale-[1.01]"
+                          />
+                        </button>
+                        <p class="mt-3 text-sm text-ink-secondary">{diagram.caption}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </article>
         ))
       }
@@ -173,8 +175,10 @@ const twineDiagrams = [
         tabs.forEach((t) => {
           const active = t.dataset.tabTarget === target;
           t.setAttribute('aria-selected', String(active));
-          t.className = `rounded-md px-3 py-1.5 text-xs font-medium transition ${
-            active ? 'bg-coral text-canvas font-semibold' : 'text-ink-secondary hover:text-ink'
+          t.className = `border-b-2 pb-1 font-mono text-xs tracking-[0.04em] uppercase transition ${
+            active
+              ? 'border-coral text-coral font-semibold'
+              : 'border-transparent text-ink-muted hover:text-ink'
           }`;
         });
         panels.forEach((p) => {
