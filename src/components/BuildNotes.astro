@@ -1,0 +1,65 @@
+---
+import { BUILD_NOTES } from '../data/portfolio';
+---
+
+<section id="notes" class="section-rule scroll-mt-16 py-20 sm:py-24">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs font-medium tracking-[0.14em] text-coral uppercase">
+        03 // Build Notes
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-[-0.035em] text-ink sm:text-4xl">
+        Short engineering write-ups
+      </h2>
+      <p class="mt-3 text-base text-ink-secondary">
+        A few gnarly problems I ran into and how they got solved. Expand any row to read.
+      </p>
+    </div>
+
+    <div class="mt-12 divide-y divide-white/12 border-y border-white/12">
+      {
+        BUILD_NOTES.map((note) => (
+          <details id={note.id} class="group scroll-mt-20">
+            <summary class="grid cursor-pointer list-none gap-4 py-7 md:grid-cols-[240px_1fr] md:gap-12 [&::-webkit-details-marker]:hidden">
+              <div class="min-w-0">
+                <p class="font-mono text-xs tracking-[0.08em] text-coral uppercase">
+                  {note.index} // {note.project}
+                </p>
+                <p class="mt-1 font-mono text-[11px] text-ink-muted uppercase">
+                  {note.readTime} read
+                </p>
+              </div>
+              <div class="flex min-w-0 items-start justify-between gap-6">
+                <div class="min-w-0">
+                  <h3 class="font-display text-xl font-bold text-ink transition group-hover:text-coral sm:text-2xl">
+                    {note.title}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+                    {note.summary}
+                  </p>
+                </div>
+                <span
+                  class="mt-1 shrink-0 border border-white/20 px-2.5 py-1 font-mono text-[11px] text-ink-secondary uppercase transition group-hover:border-coral group-hover:text-coral"
+                  aria-hidden="true"
+                >
+                  <span class="group-open:hidden">+ Read</span>
+                  <span class="hidden group-open:inline">&minus; Close</span>
+                </span>
+              </div>
+            </summary>
+
+            <div class="grid gap-4 pb-8 md:grid-cols-[240px_1fr] md:gap-12">
+              <div class="hidden md:block" aria-hidden="true" />
+              <div class="min-w-0 space-y-4 border-t border-white/10 pt-5 text-sm leading-relaxed text-ink-secondary sm:text-[0.95rem]">
+                {note.paragraphs.map((para) => <p>{para}</p>)}
+                <p class="border-l-2 border-coral pl-4 font-mono text-xs leading-relaxed text-ink">
+                  <span class="text-coral uppercase">Takeaway //</span> {note.takeaway}
+                </p>
+              </div>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,253 @@
+---
+// Brutalist interactive mini terminal drawer wired to claude-setup hook responses & cat lore
+---
+
+<div
+  id="mini-terminal"
+  class="fixed right-4 bottom-4 left-4 z-50 mx-auto hidden max-w-2xl border border-white/25 bg-canvas shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+  role="dialog"
+  aria-label="Interactive mini terminal"
+  data-no-print
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 bg-surface px-3.5 py-2">
+    <div class="flex items-center gap-2 font-mono text-xs">
+      <span class="font-semibold text-coral">&gt;_</span>
+      <span class="text-ink">chris@cbrum.dev</span>
+      <span class="hidden text-ink-muted sm:inline">// try: help, ls projects, rm -rf /, hellmo</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-term-quick="ls projects"
+        class="border border-white/15 px-2 py-0.5 font-mono text-[10px] text-ink-secondary transition hover:border-coral hover:text-coral"
+      >
+        ls
+      </button>
+      <button
+        type="button"
+        data-term-quick="rm -rf /"
+        class="border border-white/15 px-2 py-0.5 font-mono text-[10px] text-ink-secondary transition hover:border-coral hover:text-coral"
+      >
+        rm -rf /
+      </button>
+      <button
+        type="button"
+        data-term-quick="cat helly"
+        class="border border-white/15 px-2 py-0.5 font-mono text-[10px] text-ink-secondary transition hover:border-coral hover:text-coral"
+      >
+        cat helly
+      </button>
+      <button
+        id="term-close"
+        type="button"
+        class="border border-white/20 px-2 py-0.5 font-mono text-xs text-ink-secondary transition hover:border-coral hover:text-coral"
+        aria-label="Close terminal"
+      >
+        &times;
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="term-output"
+    class="h-52 space-y-2 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed text-ink-secondary"
+  >
+    <p class="text-ink">
+      cbrum.dev shell — type <span class="text-coral">help</span> or click a quick command above.
+    </p>
+  </div>
+
+  <form id="term-form" class="flex items-center gap-2 border-t border-white/15 px-4 py-2.5">
+    <span class="shrink-0 font-mono text-xs text-coral">$</span>
+    <input
+      id="term-input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="whoami"
+      class="w-full bg-transparent font-mono text-xs text-ink placeholder:text-ink-muted focus:outline-none"
+    />
+  </form>
+</div>
+
+<script>
+  const term = document.getElementById('mini-terminal');
+  const output = document.getElementById('term-output');
+  const form = document.getElementById('term-form');
+  const input = document.getElementById('term-input') as HTMLInputElement | null;
+  const closeBtn = document.getElementById('term-close');
+
+  const history: string[] = [];
+  let histIdx = 0;
+
+  function appendLine(html: string) {
+    if (!output) return;
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    output.appendChild(div);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function escapeHtml(str: string) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function pdxNow() {
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Los_Angeles',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZoneName: 'short',
+    }).format(new Date());
+  }
+
+  function runCommand(raw: string) {
+    const cmd = raw.trim();
+    if (!cmd) return;
+    history.push(cmd);
+    histIdx = history.length;
+
+    appendLine(`<span class="text-coral">$</span> <span class="text-ink">${escapeHtml(cmd)}</span>`);
+    const lower = cmd.toLowerCase();
+
+    // Real claude-setup guardrail hook simulations
+    if (/(rm\s+-rf|sudo\s+|dropdb|rails\s+db:drop|kubectl\s+delete|terraform\s+destroy|flushall)/i.test(cmd)) {
+      appendLine(
+        `<span class="text-coral">[PreToolUse DENIED]</span> blocked by <span class="text-ink">~/.claude/hooks/block-destructive-commands.sh</span><br/><span class="text-ink-muted">Nice try. Destructive commands are denied by hook—hand it back to the human (! ${escapeHtml(cmd)}).</span>`
+      );
+      return;
+    }
+
+    if (/(git\s+push.*(--force|-f)|git\s+commit.*--amend|git\s+rebase|git\s+reset\s+--hard)/i.test(cmd)) {
+      appendLine(
+        `<span class="text-coral">[PreToolUse DENIED]</span> blocked by <span class="text-ink">~/.claude/hooks/block-git-history-rewrite.sh</span><br/><span class="text-ink-muted">Commits stay append-only. No rewriting history here.</span>`
+      );
+      return;
+    }
+
+    if (/(cat|less|head|tail)\s+.*(\.env|id_rsa|credentials|secret)/i.test(cmd)) {
+      appendLine(
+        `<span class="text-coral">[PreToolUse DENIED]</span> blocked by <span class="text-ink">~/.claude/hooks/block-sensitive-writes.sh</span><br/><span class="text-ink-muted">Secret paths are off-limits globally.</span>`
+      );
+      return;
+    }
+
+    if (lower === 'help') {
+      appendLine(
+        [
+          '<span class="text-ink">Available commands:</span>',
+          '  <span class="text-coral">whoami</span>          — short bio',
+          '  <span class="text-coral">ls projects</span>     — current &amp; past builds',
+          '  <span class="text-coral">status</span>          — Portland local time &amp; availability',
+          '  <span class="text-coral">cat beemo</span>       — orange cat dossier',
+          '  <span class="text-coral">cat helly</span>       — black cat dossier',
+          '  <span class="text-coral">hellmo</span> / <span class="text-coral">calm</span>  — toggle Hellmo Mode explosions',
+          '  <span class="text-coral">rm -rf /</span>        — test claude-setup safety hook',
+          '  <span class="text-coral">git push -f</span>     — test git history hook',
+          '  <span class="text-coral">clear</span> / <span class="text-coral">exit</span>   — clear or close shell',
+        ].join('<br/>')
+      );
+    } else if (lower === 'whoami') {
+      appendLine(
+        'Christopher Brum — backend-leaning full-stack engineer in Portland, OR.<br/>Rails, TypeScript, Python/Django, Elasticsearch, AWS. Former Oakland general contractor &amp; musician.'
+      );
+    } else if (lower === 'ls' || lower === 'ls projects' || lower === 'ls -la') {
+      appendLine(
+        [
+          '<span class="text-ink">jobpilot/</span>         open-source · Django 5 + Playwright + multi-LLM job workstation',
+          '<span class="text-coral">belli/</span>            private     · Django 6 + Postgres 18 gut-health diary (in progress)',
+          '<span class="text-ink">claude-setup/</span>     open-source · 7 agents, 8 guardrail hooks, ~197 tests, evals',
+          '<span class="text-ink">twine-realtime/</span>   open-source · auto-scaling WebSocket infra (96k+ VUs)',
+          '<span class="text-ink">snake-brains/</span>     playable    · cbrum.dev/snake-brains/',
+        ].join('<br/>')
+      );
+    } else if (lower === 'status') {
+      appendLine(`Location: Portland, OR (${pdxNow})<br/>Status: Open to new roles · christopher.brum@gmail.com`);
+    } else if (lower === 'cat beemo') {
+      (window as any).beemo?.();
+      appendLine(
+        `<pre class="text-coral leading-tight"> /\\_/\\  Beemo (orange tabby)\n( o.o ) status: seeking snacks\n > ^ <  hobby: knocking over water cups</pre>`
+      );
+    } else if (lower === 'cat helly' || lower === 'cat hellmo') {
+      appendLine(
+        `<pre class="text-ink leading-tight"> /\\_/\\  Helly aka Hellmo (black void)\n( <span class="text-coral">●.●</span> ) threat level: elevated\n > ^ <  tip: run <span class="text-coral">hellmo</span> to unleash chaos</pre>`
+      );
+    } else if (lower === 'hellmo') {
+      (window as any).hellmo?.(true);
+      appendLine('<span class="text-coral">💥 Hellmo Mode unleashed.</span> Click anywhere outside the terminal to detonate.');
+    } else if (lower === 'calm') {
+      (window as any).calm?.();
+      appendLine('Helly went back to napping.');
+    } else if (lower === 'clear') {
+      if (output) output.innerHTML = '';
+    } else if (lower === 'exit' || lower === 'quit') {
+      closeTerminal();
+    } else {
+      appendLine(`zsh: command not found: ${escapeHtml(cmd)} — type <span class="text-coral">help</span>`);
+    }
+  }
+
+  function openTerminal() {
+    if (!term) return;
+    term.classList.remove('hidden');
+    window.setTimeout(() => input?.focus(), 10);
+  }
+
+  function closeTerminal() {
+    term?.classList.add('hidden');
+  }
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!input) return;
+    runCommand(input.value);
+    input.value = '';
+  });
+
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' && history.length > 0) {
+      e.preventDefault();
+      histIdx = Math.max(0, histIdx - 1);
+      input.value = history[histIdx] || '';
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      histIdx = Math.min(history.length, histIdx + 1);
+      input.value = history[histIdx] || '';
+    } else if (e.key === 'Escape') {
+      closeTerminal();
+    }
+  });
+
+  closeBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeTerminal();
+  });
+
+  document.querySelectorAll('[data-term-quick]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const cmd = btn.getAttribute('data-term-quick');
+      if (cmd) runCommand(cmd);
+    });
+  });
+
+  document.querySelectorAll('[data-open-terminal]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (term?.classList.contains('hidden')) openTerminal();
+      else closeTerminal();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key === '`' && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      if (term?.classList.contains('hidden')) openTerminal();
+      else closeTerminal();
+    }
+  });
+
+  (window as any).openTerminal = openTerminal;
+</script>

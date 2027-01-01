@@ -11,6 +11,7 @@ export interface ExperienceLink {
 export interface ExperienceItem {
   id: string;
   company: string;
+  companyDescription: string;
   role: string;
   period: string;
   summary: string;
@@ -65,10 +66,12 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'loadup',
     company: 'LoadUp',
+    companyDescription:
+      'Nationwide on-demand moving and junk-removal logistics platform matching customers with local service providers.',
     role: 'Software Engineer III',
     period: 'Aug 2024 – Sep 2026',
     summary:
-      'Owned core revenue, search, and customer booking infrastructure on a nationwide moving and junk-removal logistics platform built on Ruby on Rails.',
+      'Owned core revenue, search, and customer booking infrastructure on the Ruby on Rails platform.',
     highlights: [
       {
         lead: 'Booking API (0 → 90%+ customer traffic):',
@@ -109,10 +112,12 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'twine',
     company: 'Twine Real-Time',
+    companyDescription:
+      'Open-source, self-hosted WebSocket infrastructure service for real-time web applications.',
     role: 'Software Engineer & Co-Creator',
     period: '2023 – 2024',
     summary:
-      'Co-created an open-source, auto-scaling WebSocket infrastructure service that sits between an application backend and its users—offloading stateful connections while letting teams deploy inside their own AWS account.',
+      'Co-created an auto-scaling real-time service that sits between an application backend and its users—offloading stateful connections inside the team’s own AWS account.',
     highlights: [
       {
         lead: 'Multi-node Socket.IO scaling (20–40% → 2–4% failure rate):',
@@ -152,18 +157,88 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: 'launch-school',
     company: 'Launch School',
-    role: 'Software Engineering Instructor',
-    period: '2023 – 2024',
+    companyDescription:
+      'Mastery-based, fundamentals-first software engineering school built by working engineers.',
+    role: 'Software Engineering TA',
+    period: '2022 – 2023',
     summary:
-      'Evaluated and mentored full-stack engineering students through mastery-based backend and JavaScript curricula.',
+      'Evaluated and mentored full-stack engineering students across Ruby, JavaScript, SQL, and backend web architecture.',
     highlights: [
       {
         lead: '250+ live coding interviews:',
         detail:
-          'Assessed problem decomposition, debugging discipline, and idiomatic code quality in Ruby, JavaScript, SQL, and web architecture under live interview conditions.',
+          'Assessed problem decomposition, debugging discipline, and idiomatic code quality in JavaScript, Ruby, and SQL under live interview conditions.',
+      },
+      {
+        lead: '120+ written assessments & 50+ code reviews:',
+        detail:
+          'Reviewed OOP design, relational database schemas, networking, and HTTP fundamentals, delivering targeted written and live architectural feedback.',
       },
     ],
     stack: ['Ruby', 'JavaScript', 'PostgreSQL', 'Technical Mentoring', 'Code Review'],
+    links: [{ label: 'launchschool.com', href: 'https://launchschool.com' }],
+  },
+];
+
+export interface BuildNote {
+  id: string;
+  index: string;
+  project: string;
+  title: string;
+  summary: string;
+  readTime: string;
+  paragraphs: string[];
+  takeaway: string;
+}
+
+export const BUILD_NOTES: BuildNote[] = [
+  {
+    id: 'note-twine-scaling',
+    index: '01',
+    project: 'Twine Real-Time',
+    title: 'Cutting multi-node Socket.IO connection failures from 20–40% to 2–4%',
+    summary:
+      'Why horizontal WebSocket scaling silently fails behind a load balancer—and how sticky sessions plus a Redis pub/sub adapter fixed it under 96k virtual users.',
+    readTime: '2 min',
+    paragraphs: [
+      'A Socket.IO connection does not start as a WebSocket. It opens with HTTP long-polling handshakes that establish a session ID in server memory before upgrading the socket. Once Elastic Beanstalk auto-scaled Twine past a single EC2 node, our Artillery load tests immediately started dropping 20–40% of connections.',
+      'The root cause was round-robin routing at the Application Load Balancer: request one created the handshake session on Node A, and request two landed on Node B, which rejected the unknown session ID with HTTP 400. On top of that, a message published to Node A had no way to reach clients connected to Node B.',
+      'We solved both halves together: enabled ALB application-level sticky sessions so every handshake step and upgrade stayed pinned to the same node, and wired the official Socket.IO Redis adapter backed by ElastiCache so events published on any node fanned out across the entire cluster. Re-running the 20-minute Artillery test across 96,000+ concurrent virtual users auto-scaling 1 → 4 nodes dropped failures from 20–40% down to 2–4%.',
+    ],
+    takeaway:
+      'Stateful protocols break stateless load-balancer defaults—pin the handshake at the edge and decouple cross-node fan-out with pub/sub.',
+  },
+  {
+    id: 'note-loadup-search',
+    index: '02',
+    project: 'LoadUp',
+    title: 'Reindexing tens of millions of Rails records into Elasticsearch (5–10s → <1s)',
+    summary:
+      'Moving global admin lookups off overloaded PostgreSQL wildcard queries onto a dedicated Bonsai Elasticsearch cluster without disrupting live operations.',
+    readTime: '2 min',
+    paragraphs: [
+      'As LoadUp scaled past tens of millions of order, customer, and provider records, the global admin search backed by relational SQL queries degraded to 5–10 seconds per lookup—slowing down operations teams handling live customer calls.',
+      'I introduced Elasticsearch on a dedicated Bonsai cluster and modeled denormalized search documents specifically around how admins actually look up records (names, addresses, phone numbers, order IDs, and partial matches). Instead of coupling web requests directly to index writes, ActiveRecord callbacks enqueued asynchronous Sidekiq jobs so write latency stayed flat and transient search hiccups never failed customer checkouts.',
+      'Backfilling historical data in throttled Sidekiq batches let us index tens of millions of records without saturating PostgreSQL or Bonsai. Once cut over, common lookups dropped from 5–10 seconds to under a second—a 70%+ latency reduction.',
+    ],
+    takeaway:
+      'Decouple index updates from the request cycle and design search documents for query shapes rather than mirroring normalized tables.',
+  },
+  {
+    id: 'note-belli-three-valued',
+    index: '03',
+    project: 'Belli',
+    title: 'Why missing ingredient data cannot equal zero in symptom correlation',
+    summary:
+      'Using three-valued logic (known grams, confirmed zero, or unknown None) inside recursive recipe composition so incomplete food labels never poison IBS trigger detection.',
+    readTime: '2 min',
+    paragraphs: [
+      'In a gut-health diary, foods are rarely flat: a logged meal might contain a homemade sauce that itself references garlic powder, olive oil, and canned tomatoes. Belli models foods recursively with cycle protection so Food.grams_of(ingredient) can roll up total exposure across arbitrarily nested recipes.',
+      'The subtle trap is incomplete data. If a user logs a restaurant dish whose ingredient breakdown has not been entered yet, treating missing ingredients as 0 grams tells the correlation engine "the user ate zero garlic and still had symptoms"—actively biasing delayed-trigger detection away from real triggers.',
+      'Belli enforces three-valued semantics throughout the intake model: a confirmed positive amount returns a Decimal, a complete recipe without the ingredient returns 0, and any unverified branch propagates None (unknown). Downstream analysis excludes unknown windows instead of fabricating zeroes.',
+    ],
+    takeaway:
+      'In health and analytics domains, distinguishing "confirmed absent" from "unknown" at the data model layer prevents silent statistical corruption later.',
   },
 ];
 

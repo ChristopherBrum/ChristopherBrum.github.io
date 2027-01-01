@@ -2,25 +2,29 @@
 import { STACK_CATEGORIES } from '../data/portfolio';
 ---
 
-<section id="stack" class="section-divider scroll-mt-20 py-20 sm:py-24">
+<section id="stack" class="section-rule scroll-mt-16 py-20 sm:py-24">
   <div class="mx-auto max-w-5xl px-5 sm:px-8">
     <div class="max-w-2xl">
       <p class="font-mono text-xs font-medium tracking-[0.14em] text-coral uppercase">
-        03 / Stack
+        04 // Stack
       </p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-[-0.035em] text-ink sm:text-4xl">
         Tools I reach for
       </h2>
     </div>
 
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-10 grid divide-y divide-white/12 border-t border-white/12 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-white/12">
       {
-        STACK_CATEGORIES.map((category) => (
-          <div class="surface-card rounded-2xl p-6">
-            <h3 class="font-mono text-xs font-medium tracking-[0.12em] text-coral uppercase">
+        STACK_CATEGORIES.map((category, idx) => (
+          <div
+            class={`py-6 sm:pr-6 ${idx > 0 ? 'lg:pl-6' : ''} ${
+              idx >= 2 ? 'sm:border-t sm:border-white/12 lg:border-t-0' : ''
+            }`}
+          >
+            <h3 class="font-mono text-xs font-medium tracking-[0.1em] text-coral uppercase">
               {category.title}
             </h3>
-            <ul class="mt-4 space-y-2.5">
+            <ul class="mt-4 space-y-2">
               {category.items.map((item) => (
                 <li class="text-sm leading-snug text-ink-secondary">{item}</li>
               ))}
