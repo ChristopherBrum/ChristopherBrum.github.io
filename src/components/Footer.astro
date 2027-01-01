@@ -8,7 +8,15 @@ const year = new Date().getFullYear();
     <p class="font-mono text-xs text-ink-muted uppercase">
       &copy; {year} {SITE.name} // Built with Astro &amp; Tailwind
     </p>
-    <div class="flex items-center gap-5">
+    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+      <button
+        type="button"
+        data-open-terminal
+        class="inline-flex items-center gap-1.5 border border-white/20 bg-canvas px-2.5 py-1 font-mono text-xs text-ink-secondary uppercase transition hover:border-coral hover:text-coral"
+      >
+        <span aria-hidden="true">&gt;_</span>
+        <span>Shell</span>
+      </button>
       <button
         type="button"
         data-hellmo-toggle

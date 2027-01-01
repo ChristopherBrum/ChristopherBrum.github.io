@@ -148,3 +148,39 @@ body.hellmo-active {
 .hellmo-shake {
   animation: hellmo-shake-kf 180ms ease-out;
 }
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10pt;
+  }
+
+  header,
+  footer,
+  canvas,
+  dialog,
+  #hellmo-hud,
+  #cmd-palette,
+  #mini-terminal,
+  [data-no-print] {
+    display: none !important;
+  }
+
+  * {
+    color: #111111 !important;
+    border-color: #d4d4d8 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  section {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  article {
+    break-inside: avoid;
+  }
+}
