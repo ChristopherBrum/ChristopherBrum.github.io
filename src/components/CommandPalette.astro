@@ -4,103 +4,89 @@ import { SITE } from '../data/portfolio';
 
 <div
   id="cmd-palette"
-  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/80 px-4 pt-[14vh] backdrop-blur-xs"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/70 px-4 pt-20 font-mono"
   role="dialog"
   aria-modal="true"
   aria-label="Command palette"
   data-no-print
 >
-  <div class="w-full max-w-xl border border-white/25 bg-canvas shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
-    <div class="flex items-center gap-3 border-b border-white/15 px-4 py-3">
-      <span class="font-mono text-xs font-semibold text-coral">&gt;</span>
+  <div class="w-full max-w-xl border-2 themed-border themed-bg">
+    <div class="flex items-center justify-between border-b themed-border px-4 py-3 text-xs">
       <input
         id="cmd-input"
         type="text"
+        placeholder="Jump to Projects, Experience, About, Notes, Cats, Theme..."
         autocomplete="off"
-        spellcheck="false"
-        placeholder="Type a command or jump to section..."
-        class="w-full bg-transparent font-mono text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+        class="w-full bg-transparent text-xs themed-ink focus:outline-none"
       />
-      <kbd class="border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted uppercase">
+      <button id="cmd-close" type="button" class="brut-btn ml-3 px-2 py-0.5 text-xs cursor-pointer">
         ESC
-      </kbd>
+      </button>
     </div>
-
-    <ul
-      id="cmd-list"
-      role="listbox"
-      class="max-h-[55vh] divide-y divide-white/[0.06] overflow-y-auto"
-    ></ul>
-
-    <div class="flex items-center justify-between border-t border-white/15 px-4 py-2 font-mono text-[10px] text-ink-muted uppercase">
-      <span>&uarr;&darr; navigate &middot; &crarr; run</span>
-      <span>&#8984;K / Ctrl+K</span>
-    </div>
+    <ul id="cmd-list" class="max-h-80 list-none overflow-y-auto p-2 text-xs"></ul>
   </div>
 </div>
 
-<script define:vars={{ siteEmail: SITE.email, resumeUrl: SITE.resumeUrl, githubUrl: SITE.github, linkedinUrl: SITE.linkedin }}>
+<script define:vars={{ siteResume: SITE.resumeUrl, siteGithub: SITE.github, siteLinkedin: SITE.linkedin, siteEmail: SITE.email }}>
   const palette = document.getElementById('cmd-palette');
   const input = document.getElementById('cmd-input');
   const list = document.getElementById('cmd-list');
+  const closeBtn = document.getElementById('cmd-close');
 
-  const commands = [
-    { id: 'work', group: 'Jump', label: '01 // Work (LoadUp, Twine, Launch School)', keywords: 'experience loadup twine launch school', run: () => jumpTo('#experience') },
-    { id: 'projects', group: 'Jump', label: '02 // Projects (JobPilot, Belli, Claude Harness)', keywords: 'jobpilot belli claude snake', run: () => jumpTo('#projects') },
-    { id: 'notes', group: 'Jump', label: '03 // Build Notes (Engineering Write-ups)', keywords: 'writing blog deep dive elasticsearch socketio', run: () => jumpTo('#notes') },
-    { id: 'stack', group: 'Jump', label: '04 // Stack & Tools', keywords: 'rails python django aws postgres', run: () => jumpTo('#stack') },
-    { id: 'about', group: 'Jump', label: '05 // About & Contact', keywords: 'email bio portland cats', run: () => jumpTo('#about') },
-    { id: 'resume', group: 'Link', label: 'Open Résumé (PDF)', keywords: 'cv pdf download', run: () => window.open(resumeUrl, '_blank', 'noopener,noreferrer') },
-    { id: 'github', group: 'Link', label: 'Open GitHub (@ChristopherBrum)', keywords: 'code repos', run: () => window.open(githubUrl, '_blank', 'noopener,noreferrer') },
-    { id: 'linkedin', group: 'Link', label: 'Open LinkedIn', keywords: 'profile social', run: () => window.open(linkedinUrl, '_blank', 'noopener,noreferrer') },
-    { id: 'snake', group: 'Play', label: 'Play Snake Brains', keywords: 'game fun', run: () => window.open('https://cbrum.dev/snake-brains/', '_blank', 'noopener,noreferrer') },
-    { id: 'copy-email', group: 'Action', label: `Copy Email (${siteEmail})`, keywords: 'contact mail', run: () => {
-      navigator.clipboard?.writeText(siteEmail).catch(() => {});
-      const btn = document.getElementById('copy-email-btn');
-      if (btn) { btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = 'Copy'), 1800); }
-    }},
-    { id: 'terminal', group: 'Fun', label: 'Open Mini Terminal (>_)', keywords: 'cli bash shell hooks claude', run: () => window.openTerminal?.() },
-    { id: 'beemo', group: 'Fun', label: 'Pet Beemo (orange cat)', keywords: 'cat orange pet mrrp', run: () => window.beemo?.() },
-    { id: 'hellmo', group: 'Fun', label: 'Toggle Hellmo Mode (explosions)', keywords: 'black cat helly boom chaos', run: () => window.hellmo?.() },
+  const COMMANDS = [
+    { label: '01 // Open Projects', hint: 'JobPilot, Belli, Claude Harness, Snake Brains', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'projects' } })) },
+    { label: '02 // Open Experience', hint: 'LoadUp, Twine Real-Time, Launch School', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'experience' } })) },
+    { label: '03 // Open About', hint: 'Bio, Stack, Contact', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'about' } })) },
+    { label: '04 // Open Build Notes', hint: 'Architecture write-ups', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'notes' } })) },
+    { label: '05 // Meet Beemo & Helly', hint: 'Co-worker bios & Hellmo Mode', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'cats' } })) },
+    { label: 'Toggle Light / Dark Mode', hint: 'Switch theme', run: () => window.dispatchEvent(new CustomEvent('cbrum:toggle-theme')) },
+    { label: 'Open Résumé PDF ↗', hint: '1-page PDF', run: () => window.open(siteResume, '_blank', 'noopener,noreferrer') },
+    { label: 'Open GitHub ↗', hint: 'github.com/ChristopherBrum', run: () => window.open(siteGithub, '_blank', 'noopener,noreferrer') },
+    { label: 'Open LinkedIn ↗', hint: 'linkedin.com/in/chris-brum', run: () => window.open(siteLinkedin, '_blank', 'noopener,noreferrer') },
+    { label: 'Copy Email Address', hint: siteEmail, run: () => navigator.clipboard?.writeText(siteEmail) },
+    { label: 'Unleash Hellmo Mode 🔥', hint: 'Neon explosions', run: () => window.dispatchEvent(new CustomEvent('cbrum:hellmo-on')) },
   ];
 
-  let filtered = [...commands];
   let activeIdx = 0;
 
-  function jumpTo(hash) {
-    const el = document.querySelector(hash);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-    else window.location.hash = hash;
-  }
-
-  function render() {
+  function render(query = '') {
     if (!list) return;
-    if (filtered.length === 0) {
-      list.innerHTML = '<li class="px-4 py-6 text-center font-mono text-xs text-ink-muted">No matching commands.</li>';
-      return;
-    }
+    const q = query.trim().toLowerCase();
+    const filtered = COMMANDS.filter(
+      (c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q),
+    );
+    activeIdx = Math.min(activeIdx, Math.max(0, filtered.length - 1));
+
     list.innerHTML = filtered
       .map(
-        (cmd, idx) => `
-        <li role="option" aria-selected="${idx === activeIdx}" data-cmd-idx="${idx}" class="flex cursor-pointer items-center justify-between gap-4 px-4 py-3 font-mono text-xs transition ${
-          idx === activeIdx ? 'bg-coral text-canvas font-semibold' : 'text-ink hover:bg-white/[0.04]'
-        }">
-          <span>${cmd.label}</span>
-          <span class="text-[10px] uppercase ${idx === activeIdx ? 'text-canvas/80' : 'text-ink-muted'}">${cmd.group}</span>
-        </li>`
+        (c, i) => `
+        <li>
+          <button type="button" data-cmd-idx="${i}" class="flex w-full items-center justify-between px-3 py-2 text-left cursor-pointer ${
+            i === activeIdx ? 'themed-accent-bg font-bold' : 'themed-ink hover:themed-bg-alt'
+          }">
+            <span>${c.label}</span>
+            <span class="${i === activeIdx ? 'opacity-80' : 'themed-muted'} hidden sm:inline">${c.hint}</span>
+          </button>
+        </li>`,
       )
       .join('');
+
+    list.querySelectorAll('button').forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        closePalette();
+        filtered[i]?.run();
+      });
+    });
   }
 
   function openPalette() {
-    if (!palette || !input) return;
+    if (!palette || !(input instanceof HTMLInputElement)) return;
     palette.classList.remove('hidden');
     palette.classList.add('flex');
     input.value = '';
-    filtered = [...commands];
     activeIdx = 0;
-    render();
-    window.setTimeout(() => input.focus(), 10);
+    render('');
+    input.focus();
   }
 
   function closePalette() {
@@ -109,67 +95,37 @@ import { SITE } from '../data/portfolio';
     palette.classList.remove('flex');
   }
 
-  function runSelected() {
-    const item = filtered[activeIdx];
-    closePalette();
-    if (item) item.run();
-  }
-
-  input?.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase();
-    filtered = commands.filter(
-      (c) =>
-        c.label.toLowerCase().includes(q) ||
-        c.group.toLowerCase().includes(q) ||
-        c.keywords.includes(q)
-    );
-    activeIdx = 0;
-    render();
-  });
-
-  input?.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      activeIdx = (activeIdx + 1) % Math.max(1, filtered.length);
-      render();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      activeIdx = (activeIdx - 1 + Math.max(1, filtered.length)) % Math.max(1, filtered.length);
-      render();
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      runSelected();
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      closePalette();
-    }
-  });
-
-  list?.addEventListener('click', (e) => {
-    const row = e.target?.closest?.('[data-cmd-idx]');
-    if (!row) return;
-    activeIdx = Number(row.getAttribute('data-cmd-idx'));
-    runSelected();
-  });
-
-  palette?.addEventListener('click', (e) => {
-    if (e.target === palette) closePalette();
-  });
-
-  document.querySelectorAll('[data-open-palette]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openPalette();
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
+  window.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (palette?.classList.contains('hidden')) openPalette();
       else closePalette();
+      return;
+    }
+    if (!palette || palette.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closePalette();
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx++;
+      render(input instanceof HTMLInputElement ? input.value : '');
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = Math.max(0, activeIdx - 1);
+      render(input instanceof HTMLInputElement ? input.value : '');
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      list?.querySelector(`button[data-cmd-idx="${activeIdx}"]`)?.click();
     }
   });
 
-  window.openPalette = openPalette;
+  input?.addEventListener('input', () => {
+    activeIdx = 0;
+    render(input instanceof HTMLInputElement ? input.value : '');
+  });
+  closeBtn?.addEventListener('click', closePalette);
+  palette?.addEventListener('click', (e) => {
+    if (e.target === palette) closePalette();
+  });
 </script>

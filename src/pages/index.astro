@@ -1,28 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Experience from '../components/Experience.astro';
-import Projects from '../components/Projects.astro';
-import BuildNotes from '../components/BuildNotes.astro';
-import Stack from '../components/Stack.astro';
-import AboutContact from '../components/AboutContact.astro';
-import Footer from '../components/Footer.astro';
+import SpatialHeader from '../components/SpatialHeader.astro';
+import SpatialCanvas from '../components/SpatialCanvas.astro';
+import TechMarquee from '../components/TechMarquee.astro';
+import DossierModal from '../components/DossierModal.astro';
 import CommandPalette from '../components/CommandPalette.astro';
-import MiniTerminal from '../components/MiniTerminal.astro';
+import HellmoEngine from '../components/HellmoEngine.astro';
 ---
 
 <BaseLayout>
-  <Header />
-  <main id="main-content">
-    <Hero />
-    <Experience />
-    <Projects />
-    <BuildNotes />
-    <Stack />
-    <AboutContact />
-  </main>
-  <Footer />
+  <div id="spatial-home" class="flex min-h-screen flex-col justify-between overflow-hidden themed-bg">
+    <SpatialHeader />
+    <SpatialCanvas />
+    <TechMarquee />
+  </div>
+
+  <DossierModal />
   <CommandPalette />
-  <MiniTerminal />
+  <HellmoEngine />
 </BaseLayout>

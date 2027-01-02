@@ -1,0 +1,108 @@
+---
+import { SITE } from '../data/portfolio';
+---
+
+<header class="flex flex-wrap items-center justify-between gap-3 border-b themed-border px-5 py-3.5 sm:px-8">
+  <h1 class="m-0 font-mono text-xs font-normal tracking-wider uppercase themed-ink leading-relaxed">
+    CHRISTOPHER BRUM <span class="themed-faint mx-1">&middot;</span> SOFTWARE ENGINEER <span class="themed-faint mx-1">&middot;</span> PORTLAND, OR
+  </h1>
+
+  <nav class="flex flex-wrap items-center gap-2 font-mono text-xs sm:gap-2.5" aria-label="Quick links">
+    <span class="hidden themed-muted xl:inline mr-1">
+      PDX <span id="pdx-clock" class="themed-ink font-semibold">--:--</span>
+    </span>
+    <a
+      href={SITE.resumeUrl}
+      target="_blank"
+      rel="noreferrer"
+      class="brut-btn-primary px-3 py-1.5 uppercase tracking-wider"
+    >
+      RÉSUMÉ &#8599;
+    </a>
+    <a
+      href={SITE.github}
+      target="_blank"
+      rel="noreferrer"
+      class="brut-btn px-2.5 py-1.5 uppercase"
+    >
+      GITHUB &#8599;
+    </a>
+    <a
+      href={SITE.linkedin}
+      target="_blank"
+      rel="noreferrer"
+      class="brut-btn hidden px-2.5 py-1.5 uppercase sm:inline-block"
+    >
+      LINKEDIN &#8599;
+    </a>
+    <button
+      type="button"
+      data-copy-email
+      class="brut-btn px-2.5 py-1.5 uppercase cursor-pointer"
+    >
+      EMAIL
+    </button>
+    <button
+      id="theme-toggle-btn"
+      type="button"
+      class="brut-btn px-2.5 py-1.5 uppercase cursor-pointer"
+      aria-label="Toggle dark and light theme"
+    >
+      DARK &#9790;
+    </button>
+  </nav>
+</header>
+
+<script>
+  const clockEl = document.getElementById('pdx-clock');
+  const toggleBtn = document.getElementById('theme-toggle-btn');
+  const metaTheme = document.getElementById('theme-color-meta');
+
+  function updateClock() {
+    if (!clockEl) return;
+    try {
+      const time = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Los_Angeles',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(new Date());
+      clockEl.textContent = `${time} PST`;
+    } catch {
+      clockEl.textContent = 'PST';
+    }
+  }
+  updateClock();
+  window.setInterval(updateClock, 10000);
+
+  function syncThemeButton() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    if (toggleBtn) {
+      toggleBtn.textContent = isDark ? 'LIGHT \u2600' : 'DARK \u263E';
+    }
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDark ? '#08080A' : '#F4F4EE');
+    }
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    if (isDark) {
+      delete document.documentElement.dataset.theme;
+      try {
+        localStorage.setItem('cbrum-theme', 'light');
+      } catch {}
+    } else {
+      document.documentElement.dataset.theme = 'dark';
+      try {
+        localStorage.setItem('cbrum-theme', 'dark');
+      } catch {}
+    }
+    syncThemeButton();
+    window.dispatchEvent(new CustomEvent('cbrum:themechange'));
+  }
+
+  syncThemeButton();
+  toggleBtn?.addEventListener('click', toggleTheme);
+  window.addEventListener('cbrum:toggle-theme', toggleTheme);
+</script>

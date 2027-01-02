@@ -1,0 +1,819 @@
+---
+import { Image } from 'astro:assets';
+import {
+  SITE,
+  EXPERIENCE,
+  FLAGSHIP_PROJECT,
+  SECONDARY_PROJECTS,
+  FUN_PROJECTS,
+  BUILD_NOTES,
+  STACK_CATEGORIES,
+} from '../data/portfolio';
+
+import chrisPortrait from '../assets/chris-bw.png';
+import jobpilotRoles from '../assets/projects/jobpilot-roles.png';
+import jobpilotStudio from '../assets/projects/jobpilot-studio.png';
+import twineArch from '../assets/twine/architecture.jpeg';
+import twineState from '../assets/twine/connection-state.jpeg';
+import twinePubSub from '../assets/twine/pub-sub.jpeg';
+
+const ALL_PROJECTS = [FLAGSHIP_PROJECT, ...SECONDARY_PROJECTS];
+
+const FILTER_DATA = {
+  roles: EXPERIENCE.map((r) => ({
+    company: r.company,
+    role: r.role,
+    period: r.period,
+    companyDescription: r.companyDescription,
+    highlights: r.highlights,
+    stack: r.stack,
+    links: r.links || [],
+  })),
+  projects: [
+    ...ALL_PROJECTS.map((p, idx) => ({
+      num: `0${idx + 1}`,
+      name: p.name,
+      eyebrow: p.eyebrow,
+      summary: p.summary,
+      stack: p.stack,
+      links: p.links || [],
+      note: p.note || '',
+    })),
+    ...FUN_PROJECTS.map((f, idx) => ({
+      num: `0${ALL_PROJECTS.length + idx + 1}`,
+      name: f.name,
+      eyebrow: 'Just for Fun · Playable',
+      summary: f.description,
+      stack: f.stack,
+      links: [
+        { label: 'Play Live', href: f.playUrl },
+        { label: 'GitHub Repository', href: f.codeUrl },
+      ],
+      note: '',
+    })),
+  ],
+};
+---
+
+<div
+  id="dossier-modal"
+  class="fixed inset-0 z-40 hidden flex-col border-4 themed-border themed-bg p-5 font-mono sm:p-10"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="dossier-tag"
+>
+  <!-- Modal Top Bar -->
+  <div
+    id="dossier-bar"
+    class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b themed-border pb-4 text-xs"
+  >
+    <div class="flex items-center gap-3">
+      <span id="dossier-tag" class="themed-accent-bg px-2 py-0.5 font-bold tracking-widest uppercase">
+        01 // PROJECTS
+      </span>
+      <span id="dossier-counter" class="themed-muted">01 / 05</span>
+    </div>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button id="dossier-prev" type="button" class="brut-btn px-2.5 py-1 cursor-pointer">
+        &larr; PREV
+      </button>
+      <button id="dossier-next" type="button" class="brut-btn px-2.5 py-1 cursor-pointer">
+        NEXT &rarr;
+      </button>
+      <button id="dossier-close" type="button" class="brut-btn-primary px-3 py-1 cursor-pointer">
+        CLOSE [ESC]
+      </button>
+    </div>
+  </div>
+
+  <!-- Scrollable Content Body -->
+  <div id="dossier-scroll" class="mx-auto w-full max-w-4xl flex-1 overflow-y-auto pb-12">
+
+    <!-- ================================================================== -->
+    <!-- PANEL 01: PROJECTS                                                 -->
+    <!-- ================================================================== -->
+    <section data-panel="projects" class="hidden space-y-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="font-display text-4xl font-bold tracking-tight themed-ink sm:text-6xl">
+          PROJECTS
+        </h2>
+        <span class="text-xs themed-muted">4 SELECTED SYSTEMS</span>
+      </div>
+
+      <!-- 01 Flagship: JobPilot (with real clickable screenshots) -->
+      <article class="space-y-5 border-t themed-border pt-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-display text-2xl font-bold themed-ink sm:text-3xl">
+            01 // {FLAGSHIP_PROJECT.name}
+          </h3>
+          <span class="themed-accent-bg px-2 py-0.5 text-xs font-bold uppercase">
+            {FLAGSHIP_PROJECT.eyebrow}
+          </span>
+        </div>
+
+        <p class="max-w-[66ch] font-sans text-sm leading-relaxed themed-ink sm:text-base">
+          {FLAGSHIP_PROJECT.summary}
+        </p>
+
+        <!-- Real JobPilot screenshots (click to expand in lightbox) -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <button
+            type="button"
+            data-lightbox-src={jobpilotRoles.src}
+            data-lightbox-alt="JobPilot roles table with 4-axis fit scores"
+            data-lightbox-caption="JobPilot — Multi-ATS roles feed with deterministic 0–100 fit scoring"
+            class="group block cursor-zoom-in border themed-border themed-bg-alt text-left"
+          >
+            <Image
+              src={jobpilotRoles}
+              alt="JobPilot roles table with 4-axis fit scores"
+              class="h-auto w-full object-cover"
+              widths={[480, 900]}
+              sizes="(max-width: 640px) 100vw, 440px"
+            />
+            <div class="flex items-center justify-between border-t themed-border px-3 py-1.5 text-xs themed-muted">
+              <span>FIG 01A // MULTI-ATS FIT SCORING</span>
+              <span class="themed-accent-text group-hover:underline">EXPAND &#8599;</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-lightbox-src={jobpilotStudio.src}
+            data-lightbox-alt="JobPilot document tailoring studio"
+            data-lightbox-caption="JobPilot — Document Studio for tailored 1-page resume and cover letter PDFs"
+            class="group block cursor-zoom-in border themed-border themed-bg-alt text-left"
+          >
+            <Image
+              src={jobpilotStudio}
+              alt="JobPilot document tailoring studio"
+              class="h-auto w-full object-cover"
+              widths={[480, 900]}
+              sizes="(max-width: 640px) 100vw, 440px"
+            />
+            <div class="flex items-center justify-between border-t themed-border px-3 py-1.5 text-xs themed-muted">
+              <span>FIG 01B // DOCUMENT STUDIO</span>
+              <span class="themed-accent-text group-hover:underline">EXPAND &#8599;</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          {FLAGSHIP_PROJECT.highlights.map((h) => (
+            <div class="border-l-2 pl-3 font-sans text-sm leading-relaxed themed-muted" style="border-color: var(--rule);">
+              <strong class="themed-ink">{h.lead}</strong> {h.detail}
+            </div>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
+          <span class="themed-faint">STACK // {FLAGSHIP_PROJECT.stack.join(' / ')}</span>
+          <div class="flex flex-wrap gap-2">
+            {FLAGSHIP_PROJECT.links?.map((l) => (
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noreferrer"
+                class="brut-btn-primary px-3 py-1.5 uppercase"
+              >
+                {l.label} &#8599;
+              </a>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 & 03 Secondary Projects: Belli + Claude Harness -->
+      {SECONDARY_PROJECTS.map((proj, i) => (
+        <article class="space-y-4 border-t themed-border pt-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-display text-2xl font-bold themed-ink sm:text-3xl">
+              0{i + 2} // {proj.name}
+            </h3>
+            <span class="themed-accent2-bg px-2 py-0.5 text-xs font-bold uppercase">
+              {proj.eyebrow}
+            </span>
+          </div>
+
+          <p class="max-w-[66ch] font-sans text-sm leading-relaxed themed-ink sm:text-base">
+            {proj.summary}
+          </p>
+
+          <div class="space-y-2.5">
+            {proj.highlights.map((h) => (
+              <div class="border-l-2 pl-3 font-sans text-sm leading-relaxed themed-muted" style="border-color: var(--rule);">
+                <strong class="themed-ink">{h.lead}</strong> {h.detail}
+              </div>
+            ))}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
+            <span class="themed-faint">STACK // {proj.stack.join(' / ')}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              {proj.links?.map((l) => (
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="brut-btn-primary px-3 py-1.5 uppercase"
+                >
+                  {l.label} &#8599;
+                </a>
+              ))}
+              {proj.note && <span class="themed-muted">{proj.note}</span>}
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <!-- 04 Just for Fun: Snake Brains -->
+      {FUN_PROJECTS.map((fun, i) => (
+        <article class="space-y-4 border-t themed-border pt-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-display text-2xl font-bold themed-ink sm:text-3xl">
+              0{SECONDARY_PROJECTS.length + i + 2} // {fun.name}
+            </h3>
+            <span class="themed-accent-bg px-2 py-0.5 text-xs font-bold uppercase">
+              JUST FOR FUN &middot; PLAYABLE
+            </span>
+          </div>
+          <p class="max-w-[66ch] font-sans text-sm leading-relaxed themed-ink sm:text-base">
+            {fun.description}
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+            <span class="themed-faint">STACK // {fun.stack.join(' / ')}</span>
+            <div class="flex flex-wrap gap-2">
+              <a href={fun.playUrl} target="_blank" rel="noreferrer" class="brut-btn-primary px-3 py-1.5 uppercase">
+                Play Live &#8599;
+              </a>
+              <a href={fun.codeUrl} target="_blank" rel="noreferrer" class="brut-btn px-3 py-1.5 uppercase">
+                GitHub &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PANEL 02: EXPERIENCE                                               -->
+    <!-- ================================================================== -->
+    <section data-panel="experience" class="hidden space-y-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="font-display text-4xl font-bold tracking-tight themed-ink sm:text-6xl">
+          EXPERIENCE
+        </h2>
+        <a
+          href={SITE.resumeUrl}
+          target="_blank"
+          rel="noreferrer"
+          class="brut-btn-primary px-3 py-1.5 text-xs uppercase"
+        >
+          FULL 1-PAGE RÉSUMÉ &#8599;
+        </a>
+      </div>
+
+      {EXPERIENCE.map((item, idx) => (
+        <article class="space-y-4 border-t themed-border pt-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-display text-2xl font-bold themed-ink sm:text-3xl">
+              {item.company}
+            </h3>
+            <span class={`${idx % 2 === 0 ? 'themed-accent-bg' : 'themed-accent2-bg'} px-2 py-0.5 text-xs font-bold uppercase`}>
+              {item.period}
+            </span>
+          </div>
+
+          <div class="text-sm font-bold themed-accent-text">{item.role}</div>
+          <p class="font-sans text-xs italic themed-muted">{item.companyDescription}</p>
+          <p class="max-w-[66ch] font-sans text-sm leading-relaxed themed-ink">
+            {item.summary}
+          </p>
+
+          <div class="space-y-2.5 pt-1">
+            {item.highlights.map((h) => (
+              <div class="border-l-2 pl-3 font-sans text-sm leading-relaxed themed-muted" style="border-color: var(--rule);">
+                <strong class="themed-ink">{h.lead}</strong> {h.detail}
+              </div>
+            ))}
+          </div>
+
+          {/* Real Twine architecture diagrams inside the Twine role */}
+          {item.id === 'twine' && (
+            <div class="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
+              {[
+                { img: twineArch, label: 'AWS ARCHITECTURE', alt: 'Twine AWS auto-scaling architecture diagram' },
+                { img: twinePubSub, label: 'REDIS PUB/SUB FAN-OUT', alt: 'Twine Redis pub/sub cross-node fan-out diagram' },
+                { img: twineState, label: '24H STATE RECOVERY', alt: 'Twine tiered Redis and DynamoDB replay diagram' },
+              ].map((d) => (
+                <button
+                  type="button"
+                  data-lightbox-src={d.img.src}
+                  data-lightbox-alt={d.alt}
+                  data-lightbox-caption={`Twine Real-Time — ${d.label}`}
+                  data-lightbox-canvas="light"
+                  class="group block cursor-zoom-in border themed-border bg-white text-left"
+                >
+                  <Image
+                    src={d.img}
+                    alt={d.alt}
+                    class="h-28 w-full object-contain p-2"
+                    widths={[320, 640]}
+                    sizes="(max-width: 640px) 100vw, 260px"
+                  />
+                  <div class="flex items-center justify-between border-t themed-border themed-bg-alt px-2.5 py-1 text-[11px] themed-muted">
+                    <span class="truncate">{d.label}</span>
+                    <span class="themed-accent-text shrink-0">&#8599;</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
+            <span class="themed-faint">STACK // {item.stack.join(' / ')}</span>
+            {item.links && item.links.length > 0 && (
+              <div class="flex flex-wrap gap-2">
+                {item.links.map((l) => (
+                  <a href={l.href} target="_blank" rel="noreferrer" class="brut-btn px-2.5 py-1 uppercase">
+                    {l.label} &#8599;
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PANEL 03: ABOUT                                                    -->
+    <!-- ================================================================== -->
+    <section data-panel="about" class="hidden space-y-6">
+      <h2 class="font-display text-4xl font-bold tracking-tight themed-ink sm:text-6xl">
+        ABOUT
+      </h2>
+
+      <div class="grid grid-cols-1 gap-8 border-t themed-border pt-6 md:grid-cols-12">
+        <div class="space-y-4 font-sans md:col-span-7">
+          <p class="text-base leading-relaxed themed-ink">
+            I&rsquo;m a backend-leaning full-stack engineer based in Portland, OR. I like building the parts of a product people actually rely on&mdash;payments, search, booking APIs, and real-time infrastructure&mdash;and making sure they stay upright under real traffic.
+          </p>
+          <p class="text-sm leading-relaxed themed-muted">
+            Before software, I spent 15+ years as a licensed general contractor remodeling homes in Oakland. It taught me to plan ahead, talk plainly with customers, and care about the framing behind the drywall. I later studied through{' '}
+            <a
+              href="https://launchschool.com"
+              target="_blank"
+              rel="noreferrer"
+              class="themed-accent-text font-medium underline"
+            >
+              Launch School
+            </a>
+            , stayed on as a TA, co-created Twine Real-Time, and owned core revenue &amp; search systems at LoadUp.
+          </p>
+          <p class="text-sm leading-relaxed themed-muted">
+            Lately I&rsquo;ve also been building local-first software and deterministic multi-agent engineering workflows&mdash;pairing strict safety hooks and automated tests so I stay the architect and reviewer while shipping faster.
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-3 font-mono text-xs">
+            <a
+              href={SITE.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              class="brut-btn-primary px-4 py-2 uppercase"
+            >
+              RÉSUMÉ PDF &#8599;
+            </a>
+            <a href={SITE.github} target="_blank" rel="noreferrer" class="brut-btn px-4 py-2 uppercase">
+              GITHUB &#8599;
+            </a>
+            <a href={SITE.linkedin} target="_blank" rel="noreferrer" class="brut-btn px-4 py-2 uppercase">
+              LINKEDIN &#8599;
+            </a>
+            <button type="button" data-copy-email class="brut-btn px-4 py-2 uppercase cursor-pointer">
+              COPY EMAIL
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-5 border-t themed-border pt-6 md:col-span-5 md:border-t-0 md:border-l md:pt-0 md:pl-6">
+          <div class="flex items-center gap-4 border themed-border themed-bg-alt p-3.5">
+            <Image
+              src={chrisPortrait}
+              alt="Black and white portrait of Christopher Brum"
+              class="h-20 w-20 shrink-0 border themed-border object-cover grayscale"
+              widths={[160, 320]}
+              sizes="80px"
+            />
+            <div class="min-w-0 space-y-1 text-xs">
+              <div class="font-display text-sm font-bold themed-ink">{SITE.name}</div>
+              <div class="themed-muted">{SITE.location} (PST)</div>
+              <div class="truncate themed-faint">{SITE.email}</div>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs leading-relaxed">
+            {STACK_CATEGORIES.map((cat) => (
+              <div>
+                <span class="font-bold themed-accent-text uppercase">{cat.title} // </span>
+                <span class="themed-muted">{cat.items.join(', ')}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PANEL 04: BUILD NOTES                                              -->
+    <!-- ================================================================== -->
+    <section data-panel="notes" class="hidden space-y-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <h2 class="font-display text-4xl font-bold tracking-tight themed-ink sm:text-6xl">
+          BUILD NOTES
+        </h2>
+        <span class="text-xs themed-muted">{BUILD_NOTES.length} ARCHITECTURE WRITE-UPS</span>
+      </div>
+
+      {BUILD_NOTES.map((note, idx) => (
+        <article class="space-y-3.5 border-t themed-border pt-6">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class={`${idx % 2 === 0 ? 'themed-accent-bg' : 'themed-accent2-bg'} px-2 py-0.5 font-bold uppercase`}>
+              {note.index} // {note.project}
+            </span>
+            <span class="themed-faint">{note.readTime} READ</span>
+          </div>
+
+          <h3 class="font-display text-2xl font-bold themed-ink sm:text-3xl">
+            {note.title}
+          </h3>
+
+          <div class="space-y-3 font-sans text-sm leading-relaxed themed-muted">
+            {note.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+
+          <div class="border-l-2 pl-3 font-sans text-xs leading-relaxed themed-ink" style="border-color: var(--rule);">
+            <strong>Takeaway:</strong> {note.takeaway}
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PANEL 05: BEEMO & HELLY (CO-WORKERS)                               -->
+    <!-- ================================================================== -->
+    <section data-panel="cats" class="hidden space-y-6">
+      <div>
+        <h2 class="font-display text-4xl font-bold tracking-tight themed-ink sm:text-6xl">
+          BEEMO &amp; HELLY
+        </h2>
+        <p class="mt-2 text-xs themed-muted">
+          THE TWO FULL-TIME CO-WORKERS SUPERVISING EVERY PULL REQUEST IN PORTLAND.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 border-t themed-border pt-6 sm:grid-cols-2">
+        <!-- BEEMO -->
+        <div class="flex flex-col justify-between space-y-5 border themed-border themed-bg-alt p-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-center border themed-border themed-bg p-6">
+              <svg width="112" height="98" viewBox="0 0 16 14" shape-rendering="crispEdges" role="img" aria-label="Pixel art of Beemo, an orange tabby cat">
+                <rect x="2" y="0" width="2" height="2" fill="#FF8A3D" />
+                <rect x="3" y="1" width="1" height="1" fill="#FFB380" />
+                <rect x="10" y="0" width="2" height="2" fill="#FF8A3D" />
+                <rect x="10" y="1" width="1" height="1" fill="#FFB380" />
+                <rect x="2" y="2" width="10" height="8" fill="#FF8A3D" />
+                <rect x="5" y="2" width="1" height="2" fill="#C95918" />
+                <rect x="7" y="2" width="1" height="2" fill="#C95918" />
+                <rect x="9" y="2" width="1" height="2" fill="#C95918" />
+                <rect x="2" y="7" width="2" height="1" fill="#D96B24" />
+                <rect x="10" y="7" width="2" height="1" fill="#D96B24" />
+                <rect x="5" y="8" width="4" height="2" fill="#FFD3B0" />
+                <rect x="4" y="5" width="1" height="1" fill="#0A0A0B" />
+                <rect x="9" y="5" width="1" height="1" fill="#0A0A0B" />
+                <rect x="6" y="6" width="2" height="1" fill="#FF5E7E" />
+                <rect x="3" y="10" width="2" height="2" fill="#FFD3B0" />
+                <rect x="9" y="10" width="2" height="2" fill="#FFD3B0" />
+                <rect x="12" y="8" width="2" height="1" fill="#FF8A3D" />
+                <rect x="13" y="6" width="2" height="2" fill="#FF8A3D" />
+                <rect x="14" y="5" width="1" height="1" fill="#C95918" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-2xl font-bold themed-ink">BEEMO</h3>
+                <span class="bg-[#FF8A3D] px-2 py-0.5 text-xs font-bold text-[#08080A]">ORANGE TABBY</span>
+              </div>
+              <div class="mt-1 text-xs font-bold themed-accent-text">STAFF NAP ARCHITECT</div>
+            </div>
+            <p class="font-sans text-sm leading-relaxed themed-muted">
+              Calm, diplomatic, and deeply committed to finding the warmest patch of sun near the desk. Specializes in passive code review via slow blinking and quietly judging overly complicated abstractions.
+            </p>
+            <div class="space-y-1 border-t themed-border pt-3 text-xs themed-faint">
+              <div><strong class="themed-ink">STRENGTHS:</strong> Keyboard warming, standup attendance, zero-drama deploys</div>
+              <div><strong class="themed-ink">WEAKNESS:</strong> Immediately falls asleep during schema migrations</div>
+            </div>
+          </div>
+          <button type="button" data-pet-beemo class="brut-btn w-full px-3 py-2 text-xs font-bold uppercase cursor-pointer">
+            PET BEEMO
+          </button>
+        </div>
+
+        <!-- HELLY -->
+        <div class="flex flex-col justify-between space-y-5 border-2 themed-border themed-bg-alt p-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-center border themed-border themed-bg p-6">
+              <svg width="112" height="98" viewBox="0 0 16 14" shape-rendering="crispEdges" role="img" aria-label="Pixel art of Helly, a black cat with glowing neon green eyes">
+                <rect x="2" y="0" width="2" height="2" class="helly-ear" />
+                <rect x="3" y="1" width="1" height="1" class="helly-hi" />
+                <rect x="10" y="0" width="2" height="2" class="helly-ear" />
+                <rect x="10" y="1" width="1" height="1" class="helly-hi" />
+                <rect x="2" y="2" width="10" height="8" class="helly-body" />
+                <rect x="2" y="2" width="10" height="1" class="helly-hi" />
+                <rect x="4" y="5" width="2" height="1" class="helly-eye" />
+                <rect x="8" y="5" width="2" height="1" class="helly-eye" />
+                <rect x="6" y="6" width="2" height="1" fill="#6E6E7C" />
+                <rect x="5" y="7" width="1" height="1" fill="#F4F4F0" />
+                <rect x="8" y="7" width="1" height="1" fill="#F4F4F0" />
+                <rect x="3" y="10" width="2" height="2" class="helly-body" />
+                <rect x="9" y="10" width="2" height="2" class="helly-body" />
+                <rect x="12" y="7" width="2" height="1" class="helly-ear" />
+                <rect x="13" y="4" width="2" height="3" class="helly-ear" />
+                <rect x="14" y="3" width="1" height="1" class="helly-tip" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-2xl font-bold themed-ink">
+                  HELLY <span class="themed-accent-text">/ HELLMO</span>
+                </h3>
+                <span class="themed-accent-bg px-2 py-0.5 text-xs font-bold">BLACK CAT</span>
+              </div>
+              <div class="mt-1 text-xs font-bold themed-accent-text">VP OF CHAOS ENGINEERING</div>
+            </div>
+            <p class="font-sans text-sm leading-relaxed themed-muted">
+              Tiny void with permanent 3am zoomies energy. Believes every glass of water on a desk is an untested edge case and every production system deserves a surprise stress test.
+            </p>
+            <div class="space-y-1 border-t themed-border pt-3 text-xs themed-faint">
+              <div><strong class="themed-ink">STRENGTHS:</strong> Fuzz testing keyboards, knocking mugs off tables, explosions</div>
+              <div><strong class="themed-ink">WARNING:</strong> Do not make direct eye contact after dinner</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            data-unleash-hellmo
+            class="brut-btn-primary w-full px-3 py-2 text-xs font-bold uppercase cursor-pointer"
+          >
+            UNLEASH HELLMO MODE &#x1F525;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PANEL 06: DYNAMIC TECH FILTER VIEW (from bottom scrolling marquee) -->
+    <!-- ================================================================== -->
+    <section data-panel="tech" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="tech-filter-title" class="font-display text-4xl font-bold tracking-tight themed-ink uppercase sm:text-5xl">
+          TECH
+        </h2>
+        <button type="button" data-dossier="projects" class="brut-btn px-3 py-1.5 text-xs uppercase cursor-pointer">
+          VIEW ALL PROJECTS &rarr;
+        </button>
+      </div>
+      <div id="tech-filter-results" class="space-y-8 border-t themed-border pt-6"></div>
+    </section>
+
+  </div>
+</div>
+
+<script id="portfolio-filter-data" type="application/json" set:html={JSON.stringify(FILTER_DATA)} />
+
+<script>
+  const PRIMARY_PANELS = ['projects', 'experience', 'about', 'notes', 'cats'] as const;
+  const PANEL_LABELS: Record<string, string> = {
+    projects: '01 // PROJECTS',
+    experience: '02 // EXPERIENCE',
+    about: '03 // ABOUT',
+    notes: '04 // BUILD NOTES',
+    cats: '05 // CO-WORKERS',
+  };
+
+  const modal = document.getElementById('dossier-modal');
+  const scrollArea = document.getElementById('dossier-scroll');
+  const tagEl = document.getElementById('dossier-tag');
+  const counterEl = document.getElementById('dossier-counter');
+  const prevBtn = document.getElementById('dossier-prev');
+  const nextBtn = document.getElementById('dossier-next');
+  const closeBtn = document.getElementById('dossier-close');
+  const techTitleEl = document.getElementById('tech-filter-title');
+  const techResultsEl = document.getElementById('tech-filter-results');
+
+  const rawData = document.getElementById('portfolio-filter-data')?.textContent || '{"roles":[],"projects":[]}';
+  const FILTER_DATA = JSON.parse(rawData) as {
+    roles: {
+      company: string;
+      role: string;
+      period: string;
+      companyDescription: string;
+      highlights: { lead: string; detail: string }[];
+      stack: string[];
+      links: { label: string; href: string }[];
+    }[];
+    projects: {
+      num: string;
+      name: string;
+      eyebrow: string;
+      summary: string;
+      stack: string[];
+      links: { label: string; href: string }[];
+      note: string;
+    }[];
+  };
+
+  let currentPanel = 'projects';
+
+  function escapeHtml(str: string): string {
+    return str
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  function renderTechFilter(tech: string) {
+    if (!techTitleEl || !techResultsEl) return;
+    techTitleEl.textContent = tech;
+    const q = tech.toLowerCase();
+
+    const matchedRoles = FILTER_DATA.roles.filter((r) =>
+      r.stack.join(' ').toLowerCase().includes(q),
+    );
+    const matchedProjects = FILTER_DATA.projects.filter((p) =>
+      p.stack.join(' ').toLowerCase().includes(q),
+    );
+
+    const blocks: string[] = [];
+
+    if (matchedRoles.length > 0) {
+      blocks.push(`
+        <div class="space-y-4">
+          <div class="text-xs font-bold tracking-widest themed-accent-text uppercase">
+            PRODUCTION ROLES (${matchedRoles.length})
+          </div>
+          ${matchedRoles
+            .map(
+              (r) => `
+            <div class="space-y-2 border themed-border themed-bg-alt p-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="font-display text-2xl font-bold themed-ink">${escapeHtml(r.company)} &mdash; ${escapeHtml(r.role)}</span>
+                <span class="text-xs themed-muted">${escapeHtml(r.period)}</span>
+              </div>
+              <p class="font-sans text-xs italic themed-muted">${escapeHtml(r.companyDescription)}</p>
+              <ul class="list-none space-y-1.5 pl-0 pt-1 font-sans text-sm themed-ink">
+                ${r.highlights
+                  .map(
+                    (h) => `<li>&rarr; <strong>${escapeHtml(h.lead)}</strong> ${escapeHtml(h.detail)}</li>`,
+                  )
+                  .join('')}
+              </ul>
+            </div>`,
+            )
+            .join('')}
+        </div>
+      `);
+    }
+
+    if (matchedProjects.length > 0) {
+      blocks.push(`
+        <div class="space-y-4">
+          <div class="text-xs font-bold tracking-widest themed-accent-text uppercase">
+            PROJECTS (${matchedProjects.length})
+          </div>
+          ${matchedProjects
+            .map(
+              (p) => `
+            <div class="space-y-3 border themed-border themed-bg-alt p-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="font-display text-2xl font-bold themed-ink">${escapeHtml(p.num)} // ${escapeHtml(p.name)}</span>
+                <span class="text-xs themed-muted">${escapeHtml(p.eyebrow)}</span>
+              </div>
+              <p class="font-sans text-sm leading-relaxed themed-muted">${escapeHtml(p.summary)}</p>
+              <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                ${p.links
+                  .map(
+                    (l) =>
+                      `<a href="${escapeHtml(l.href)}" target="_blank" rel="noreferrer" class="brut-btn-primary px-3 py-1 uppercase">${escapeHtml(l.label)} &#8599;</a>`,
+                  )
+                  .join('')}
+                ${p.note ? `<span class="themed-muted">${escapeHtml(p.note)}</span>` : ''}
+              </div>
+            </div>`,
+            )
+            .join('')}
+        </div>
+      `);
+    }
+
+    techResultsEl.innerHTML =
+      blocks.join('') ||
+      '<p class="text-sm themed-muted">No matching entries found.</p>';
+  }
+
+  function openDossier(panel: string, tech?: string) {
+    if (!modal || !tagEl || !counterEl) return;
+    currentPanel = panel;
+
+    modal.querySelectorAll<HTMLElement>('[data-panel]').forEach((el) => {
+      el.classList.toggle('hidden', el.dataset.panel !== panel);
+    });
+
+    if (panel === 'tech' && tech) {
+      tagEl.textContent = `TECH FILTER // ${tech.toUpperCase()}`;
+      counterEl.textContent = 'FILTERED VIEW';
+      renderTechFilter(tech);
+    } else {
+      const idx = PRIMARY_PANELS.indexOf(panel as (typeof PRIMARY_PANELS)[number]);
+      tagEl.textContent = PANEL_LABELS[panel] || panel.toUpperCase();
+      counterEl.textContent = idx >= 0 ? `0${idx + 1} / 0${PRIMARY_PANELS.length}` : '';
+      if (window.location.hash !== `#${panel}`) {
+        history.replaceState(null, '', `#${panel}`);
+      }
+    }
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    if (scrollArea) scrollArea.scrollTop = 0;
+  }
+
+  function closeDossier() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    const dossierBtn = target?.closest<HTMLElement>('[data-dossier]');
+    if (dossierBtn?.dataset.dossier) {
+      openDossier(dossierBtn.dataset.dossier);
+      return;
+    }
+
+    const techBtn = target?.closest<HTMLElement>('[data-tech-filter]');
+    if (techBtn?.dataset.techFilter) {
+      openDossier('tech', techBtn.dataset.techFilter);
+      return;
+    }
+
+    if (target?.closest('[data-unleash-hellmo]')) {
+      closeDossier();
+      window.dispatchEvent(new CustomEvent('cbrum:hellmo-on'));
+    }
+  });
+
+  closeBtn?.addEventListener('click', closeDossier);
+  prevBtn?.addEventListener('click', () => {
+    const i = PRIMARY_PANELS.indexOf(currentPanel as (typeof PRIMARY_PANELS)[number]);
+    const prev = PRIMARY_PANELS[i <= 0 ? PRIMARY_PANELS.length - 1 : i - 1];
+    openDossier(prev);
+  });
+  nextBtn?.addEventListener('click', () => {
+    const i = PRIMARY_PANELS.indexOf(currentPanel as (typeof PRIMARY_PANELS)[number]);
+    const next = PRIMARY_PANELS[(i + 1) % PRIMARY_PANELS.length];
+    openDossier(next);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (!modal || modal.classList.contains('hidden')) return;
+    const lightbox = document.getElementById('image-lightbox') as HTMLDialogElement | null;
+    if (lightbox?.open) return;
+
+    if (e.key === 'Escape') {
+      closeDossier();
+    } else if (e.key === 'ArrowRight') {
+      const i = PRIMARY_PANELS.indexOf(currentPanel as (typeof PRIMARY_PANELS)[number]);
+      if (i >= 0) openDossier(PRIMARY_PANELS[(i + 1) % PRIMARY_PANELS.length]);
+    } else if (e.key === 'ArrowLeft') {
+      const i = PRIMARY_PANELS.indexOf(currentPanel as (typeof PRIMARY_PANELS)[number]);
+      if (i >= 0) openDossier(PRIMARY_PANELS[(i - 1 + PRIMARY_PANELS.length) % PRIMARY_PANELS.length]);
+    }
+  });
+
+  window.addEventListener('cbrum:open-dossier', (e: Event) => {
+    const detail = (e as CustomEvent<{ panel: string }>).detail;
+    if (detail?.panel) openDossier(detail.panel);
+  });
+
+  // Open direct hash links like cbrum.dev/#projects on load
+  const initialHash = window.location.hash.replace('#', '');
+  if (PRIMARY_PANELS.includes(initialHash as (typeof PRIMARY_PANELS)[number])) {
+    openDossier(initialHash);
+  }
+</script>
