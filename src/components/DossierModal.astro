@@ -6,7 +6,8 @@ import {
   FLAGSHIP_PROJECT,
   SECONDARY_PROJECTS,
   FUN_PROJECTS,
-  BUILD_NOTES,
+  WRITING_AND_TALKS,
+  TWINE_CASE_STUDY_EXCERPT,
   STACK_CATEGORIES,
 } from '../data/portfolio';
 
@@ -425,38 +426,132 @@ const FILTER_DATA = {
     </section>
 
     <!-- ================================================================== -->
-    <!-- PANEL 04: BUILD NOTES                                              -->
+    <!-- PANEL 04: WRITING & TALKS + TWINE CASE STUDY EXCERPT               -->
     <!-- ================================================================== -->
-    <section data-panel="notes" class="hidden space-y-8">
+    <section data-panel="writing" class="hidden space-y-10">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
         <h2 class="font-display text-4xl font-bold tracking-tight themed-ink sm:text-6xl">
-          BUILD NOTES
+          WRITING &amp; TALKS
         </h2>
-        <span class="text-xs themed-muted">{BUILD_NOTES.length} ARCHITECTURE WRITE-UPS</span>
+        <span class="text-xs themed-muted">CASE STUDY &middot; TALK &middot; DOCS</span>
       </div>
 
-      {BUILD_NOTES.map((note, idx) => (
-        <article class="space-y-3.5 border-t themed-border pt-6">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class={`${idx % 2 === 0 ? 'themed-accent-bg' : 'themed-accent2-bg'} px-2 py-0.5 font-bold uppercase`}>
-              {note.index} // {note.project}
+      <!-- Curated Links to Real Docs, Case Study & Tech Talk -->
+      <div class="grid grid-cols-1 gap-4 border-t themed-border pt-6 sm:grid-cols-2">
+        {WRITING_AND_TALKS.map((item, idx) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            class="group flex flex-col justify-between space-y-4 border themed-border themed-bg-alt p-5 transition-colors hover:border-current"
+          >
+            <div class="space-y-2.5">
+              <span class={`${idx % 2 === 0 ? 'themed-accent-bg' : 'themed-accent2-bg'} inline-block px-2 py-0.5 text-xs font-bold uppercase`}>
+                {item.kind}
+              </span>
+              <h3 class="font-display text-xl font-bold themed-ink group-hover:underline">
+                {item.title}
+              </h3>
+              <p class="font-sans text-sm leading-relaxed themed-muted">
+                {item.description}
+              </p>
+            </div>
+            <div class="text-xs font-bold themed-accent-text uppercase">
+              {item.cta} &#8599;
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Verbatim Excerpt from the Twine Case Study (Sections 7.2 & 7.3) -->
+      <article class="space-y-6 border-t-2 themed-border pt-8">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="themed-accent-bg px-2 py-0.5 font-bold uppercase">
+              {TWINE_CASE_STUDY_EXCERPT.sourceLabel}
             </span>
-            <span class="themed-faint">{note.readTime} READ</span>
+            <a
+              href={TWINE_CASE_STUDY_EXCERPT.fullUrl}
+              target="_blank"
+              rel="noreferrer"
+              class="themed-accent-text font-bold underline uppercase"
+            >
+              Read Full Case Study &#8599;
+            </a>
           </div>
 
           <h3 class="font-display text-2xl font-bold themed-ink sm:text-3xl">
-            {note.title}
+            {TWINE_CASE_STUDY_EXCERPT.title}
           </h3>
 
-          <div class="space-y-3 font-sans text-sm leading-relaxed themed-muted">
-            {note.paragraphs.map((p) => <p>{p}</p>)}
-          </div>
+          <p class="font-sans text-xs italic themed-muted">
+            {TWINE_CASE_STUDY_EXCERPT.intro}
+          </p>
+        </div>
 
-          <div class="border-l-2 pl-3 font-sans text-xs leading-relaxed themed-ink" style="border-color: var(--rule);">
-            <strong>Takeaway:</strong> {note.takeaway}
-          </div>
-        </article>
-      ))}
+        {/* Clickable real Twine diagrams supporting Sections 7.2 & 7.3 */}
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {[
+            { img: twineArch, label: 'TWINE AWS ELASTIC BEANSTALK ARCHITECTURE', alt: 'Twine AWS auto-scaling architecture diagram' },
+            { img: twinePubSub, label: 'SOCKET.IO REDIS PUB/SUB FAN-OUT', alt: 'Twine Redis pub/sub cross-node fan-out diagram' },
+          ].map((d) => (
+            <button
+              type="button"
+              data-lightbox-src={d.img.src}
+              data-lightbox-alt={d.alt}
+              data-lightbox-caption={`Twine Case Study — ${d.label}`}
+              data-lightbox-canvas="light"
+              class="group block cursor-zoom-in border themed-border bg-white text-left"
+            >
+              <Image
+                src={d.img}
+                alt={d.alt}
+                class="h-36 w-full object-contain p-2.5"
+                widths={[400, 800]}
+                sizes="(max-width: 640px) 100vw, 420px"
+              />
+              <div class="flex items-center justify-between border-t themed-border themed-bg-alt px-3 py-1.5 text-[11px] themed-muted">
+                <span class="truncate">{d.label}</span>
+                <span class="themed-accent-text shrink-0">EXPAND &#8599;</span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div class="space-y-8 pt-2">
+          {TWINE_CASE_STUDY_EXCERPT.sections.map((sec) => (
+            <div class="space-y-3 border-t themed-border-soft pt-5">
+              <div class="text-xs font-bold themed-accent-text">
+                SECTION {sec.number}
+              </div>
+              <h4 class="font-display text-xl font-bold themed-ink">
+                {sec.heading}
+              </h4>
+              <div class="space-y-3 font-sans text-sm leading-relaxed themed-muted">
+                {sec.paragraphs.map((p) => <p>{p}</p>)}
+                {sec.bullets && (
+                  <ol class="list-decimal space-y-1.5 pl-5 themed-ink">
+                    {sec.bullets.map((b) => <li>{b}</li>)}
+                  </ol>
+                )}
+                {sec.afterBullets?.map((p) => <p>{p}</p>)}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t themed-border pt-5 text-xs">
+          <span class="themed-muted">Co-authored with Leeya Davis, Maddy Woodrum &amp; Spencer Wightman.</span>
+          <a
+            href={TWINE_CASE_STUDY_EXCERPT.fullUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="brut-btn-primary px-4 py-2 uppercase"
+          >
+            Read Full Case Study on twine-realtime.github.io &#8599;
+          </a>
+        </div>
+      </article>
     </section>
 
     <!-- ================================================================== -->
@@ -591,12 +686,12 @@ const FILTER_DATA = {
 <script id="portfolio-filter-data" type="application/json" set:html={JSON.stringify(FILTER_DATA)} />
 
 <script>
-  const PRIMARY_PANELS = ['projects', 'experience', 'about', 'notes', 'cats'] as const;
+  const PRIMARY_PANELS = ['projects', 'experience', 'about', 'writing', 'cats'] as const;
   const PANEL_LABELS: Record<string, string> = {
     projects: '01 // PROJECTS',
     experience: '02 // EXPERIENCE',
     about: '03 // ABOUT',
-    notes: '04 // BUILD NOTES',
+    writing: '04 // WRITING & TALKS',
     cats: '05 // CO-WORKERS',
   };
 
@@ -812,7 +907,8 @@ const FILTER_DATA = {
   });
 
   // Open direct hash links like cbrum.dev/#projects on load
-  const initialHash = window.location.hash.replace('#', '');
+  const rawHash = window.location.hash.replace('#', '');
+  const initialHash = rawHash === 'notes' ? 'writing' : rawHash;
   if (PRIMARY_PANELS.includes(initialHash as (typeof PRIMARY_PANELS)[number])) {
     openDossier(initialHash);
   }
