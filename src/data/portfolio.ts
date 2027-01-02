@@ -149,8 +149,8 @@ export const EXPERIENCE: ExperienceItem[] = [
       'ALB',
     ],
     links: [
-      { label: 'Case Study', href: 'https://twine-realtime.github.io/#four' },
-      { label: 'Tech Talk', href: 'https://twine-realtime.github.io/#two' },
+      { label: 'Case Study', href: 'https://twine-realtime.github.io/case-study' },
+      { label: 'Tech Talk', href: 'https://twine-realtime.github.io/#tech-talk-container' },
       { label: 'Project Site', href: 'https://twine-realtime.github.io/' },
     ],
   },
@@ -180,67 +180,107 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
 ];
 
-export interface BuildNote {
+export interface WritingItem {
   id: string;
-  index: string;
-  project: string;
+  kind: string;
   title: string;
-  summary: string;
-  readTime: string;
-  paragraphs: string[];
-  takeaway: string;
+  description: string;
+  href: string;
+  cta: string;
 }
 
-export const BUILD_NOTES: BuildNote[] = [
+export const WRITING_AND_TALKS: WritingItem[] = [
   {
-    id: 'note-twine-scaling',
-    index: '01',
-    project: 'Twine Real-Time',
-    title: 'Cutting multi-node Socket.IO connection failures from 20–40% to 2–4%',
-    summary:
-      'Why horizontal WebSocket scaling silently fails behind a load balancer—and how sticky sessions plus a Redis pub/sub adapter fixed it under 96k virtual users.',
-    readTime: '2 min',
-    paragraphs: [
-      'A Socket.IO connection does not start as a WebSocket. It opens with HTTP long-polling handshakes that establish a session ID in server memory before upgrading the socket. Once Elastic Beanstalk auto-scaled Twine past a single EC2 node, our Artillery load tests immediately started dropping 20–40% of connections.',
-      'The root cause was round-robin routing at the Application Load Balancer: request one created the handshake session on Node A, and request two landed on Node B, which rejected the unknown session ID with HTTP 400. On top of that, a message published to Node A had no way to reach clients connected to Node B.',
-      'We solved both halves together: enabled ALB application-level sticky sessions so every handshake step and upgrade stayed pinned to the same node, and wired the official Socket.IO Redis adapter backed by ElastiCache so events published on any node fanned out across the entire cluster. Re-running the 20-minute Artillery test across 96,000+ concurrent virtual users auto-scaling 1 → 4 nodes dropped failures from 20–40% down to 2–4%.',
-    ],
-    takeaway:
-      'Stateful protocols break stateless load-balancer defaults—pin the handshake at the edge and decouple cross-node fan-out with pub/sub.',
+    id: 'twine-case-study',
+    kind: 'Case Study · Co-Authored',
+    title: 'Twine Real-Time — Full Case Study',
+    description:
+      'Deep technical write-up covering WebSocket scaling, tiered connection state recovery with Redis and DynamoDB, and Artillery load testing up to 96,000 concurrent virtual users.',
+    href: 'https://twine-realtime.github.io/case-study',
+    cta: 'Read Case Study',
   },
   {
-    id: 'note-loadup-search',
-    index: '02',
-    project: 'LoadUp',
-    title: 'Reindexing tens of millions of Rails records into Elasticsearch (5–10s → <1s)',
-    summary:
-      'Moving global admin lookups off overloaded PostgreSQL wildcard queries onto a dedicated Bonsai Elasticsearch cluster without disrupting live operations.',
-    readTime: '2 min',
-    paragraphs: [
-      'As LoadUp scaled past tens of millions of order, customer, and provider records, the global admin search backed by relational SQL queries degraded to 5–10 seconds per lookup—slowing down operations teams handling live customer calls.',
-      'I introduced Elasticsearch on a dedicated Bonsai cluster and modeled denormalized search documents specifically around how admins actually look up records (names, addresses, phone numbers, order IDs, and partial matches). Instead of coupling web requests directly to index writes, ActiveRecord callbacks enqueued asynchronous Sidekiq jobs so write latency stayed flat and transient search hiccups never failed customer checkouts.',
-      'Backfilling historical data in throttled Sidekiq batches let us index tens of millions of records without saturating PostgreSQL or Bonsai. Once cut over, common lookups dropped from 5–10 seconds to under a second—a 70%+ latency reduction.',
-    ],
-    takeaway:
-      'Decouple index updates from the request cycle and design search documents for query shapes rather than mirroring normalized tables.',
+    id: 'twine-tech-talk',
+    kind: 'Tech Talk · Dec 2023',
+    title: 'Twine Real-Time — Live Presentation',
+    description:
+      'Recorded presentation walking through why we built Twine, the tradeoffs we ran into scaling WebSockets on AWS, and how we tested it.',
+    href: 'https://twine-realtime.github.io/#tech-talk-container',
+    cta: 'Watch Tech Talk',
   },
   {
-    id: 'note-belli-three-valued',
-    index: '03',
-    project: 'Belli',
-    title: 'Why missing ingredient data cannot equal zero in symptom correlation',
-    summary:
-      'Using three-valued logic (known grams, confirmed zero, or unknown None) inside recursive recipe composition so incomplete food labels never poison IBS trigger detection.',
-    readTime: '2 min',
-    paragraphs: [
-      'In a gut-health diary, foods are rarely flat: a logged meal might contain a homemade sauce that itself references garlic powder, olive oil, and canned tomatoes. Belli models foods recursively with cycle protection so Food.grams_of(ingredient) can roll up total exposure across arbitrarily nested recipes.',
-      'The subtle trap is incomplete data. If a user logs a restaurant dish whose ingredient breakdown has not been entered yet, treating missing ingredients as 0 grams tells the correlation engine "the user ate zero garlic and still had symptoms"—actively biasing delayed-trigger detection away from real triggers.',
-      'Belli enforces three-valued semantics throughout the intake model: a confirmed positive amount returns a Decimal, a complete recipe without the ingredient returns 0, and any unverified branch propagates None (unknown). Downstream analysis excludes unknown windows instead of fabricating zeroes.',
-    ],
-    takeaway:
-      'In health and analytics domains, distinguishing "confirmed absent" from "unknown" at the data model layer prevents silent statistical corruption later.',
+    id: 'claude-howto',
+    kind: 'Docs · HOW-TO.md',
+    title: "Claude Code Setup — Operator's Guide",
+    description:
+      'How I organize ~/.claude by stability layers, splitting stack-agnostic specialist agents from per-repo context with deterministic pre-tool hooks and an allowlist .gitignore.',
+    href: 'https://github.com/ChristopherBrum/claude-setup/blob/main/HOW-TO.md',
+    cta: 'Read Guide',
+  },
+  {
+    id: 'jobpilot-overview',
+    kind: 'Docs · README',
+    title: 'JobPilot — System Overview & Engineering Notes',
+    description:
+      'How JobPilot handles multi-ATS ingestion, profile-driven 0–100 fit scoring, optional multi-provider LLM fallback, and human-in-the-loop Playwright pre-filling locally.',
+    href: 'https://github.com/ChristopherBrum/jobpilot#how-it-works',
+    cta: 'Read Overview',
   },
 ];
+
+export interface CaseStudyExcerptSection {
+  number: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  afterBullets?: string[];
+}
+
+export const TWINE_CASE_STUDY_EXCERPT = {
+  sourceLabel: 'Excerpt from the Twine Case Study · Sections 7.2 & 7.3',
+  title: 'Scaling WebSockets to Multiple Servers & Load Testing Twine',
+  fullUrl: 'https://twine-realtime.github.io/case-study',
+  intro:
+    'Selected directly from the engineering challenges section of the Twine case study we wrote while building and load-testing the service on AWS.',
+  sections: [
+    {
+      number: '7.2.1',
+      heading: 'Load Balancing WebSocket Connections',
+      paragraphs: [
+        "When we started using AWS' Application Load Balancer to distribute traffic amongst multiple EC2 instances, we ran into difficulty establishing WebSocket connections due to the process that Socket.IO uses to establish WebSocket connections between clients and the Twine server when long-polling is enabled.",
+        'When long-polling is enabled as a fallback, Socket.IO takes the following actions to establish WebSocket connections by default:',
+      ],
+      bullets: [
+        'The client sends an HTTP request to establish a connection via long-polling.',
+        'In response, a 20-character unique identifier (socket.id) is generated on the server and sent to the client.',
+        'A second HTTP request is sent automatically from the client to upgrade the connection to WebSocket, including that socket.id.',
+        'If the upgrade succeeds, the WebSocket connection is established using the same socket.id and the long-polling connection closes; otherwise long-polling stays open.',
+      ],
+      afterBullets: [
+        'The challenge is that the HTTP request to upgrade must be sent to the same server that generated the socket.id. Failure to do so results in a Socket.IO HTTP 400 error, stating "Session Id unknown," leading to a failed connection upgrade and fallback to long-polling.',
+        'The solution was to enable sticky sessions in our load balancer settings. Sticky sessions are used to bind a user to a specific target server. With sticky sessions enabled, the two initial requests to establish a WebSocket connection went to the same server, and WebSocket connections could be established.',
+      ],
+    },
+    {
+      number: '7.2.2',
+      heading: 'Redis Adapters',
+      paragraphs: [
+        'Now that we were able to establish WebSocket connections, we encountered another issue while scaling: synchronizing state across multiple Twine Server instances.',
+        'We have two clients — Client A and Client B — and two Twine Server instances — Server A and Server B. Client A is connected to Server A, Client B is connected to Server B, and both are subscribed to Room C. When a backend publishes data to Server A for Room C, Server B has no way of knowing that data was published. Client A receives it; Client B never does.',
+        "To solve this issue, we implemented the Socket.IO Redis adapter. Now, when data is received by one Twine server instance, it is also published by that instance to Redis using the socket.io-redis adapter logic. Redis, in turn, broadcasts that data to all Twine servers so they can access it. This functionality of Redis is separate from our use of Redis for connection state recovery.",
+      ],
+    },
+    {
+      number: '7.3.0',
+      heading: 'Load Testing Twine',
+      paragraphs: [
+        'Load testing Twine with 96,000 concurrent virtual users placed too much strain on the AWS EC2 instance running Artillery: maintaining tens of thousands of WebSocket connections created with the Socket.IO client library quickly reached the server’s memory limit. We also found that the Artillery server had a limited number of ephemeral ports and open file descriptors, and each WebSocket connection required one of each. To resolve these issues, we increased the CPU, memory, and network performance of the EC2 instance and added another, to load test Twine with both concurrently.',
+        'Phase one load tested a Twine deployment by ramping up to 96,000 concurrent virtual users over 20 minutes: the Twine servers auto-scaled from 1 to 4 based on a CPU threshold and breach duration trigger, and handled the load successfully.',
+        'Phase two ramped up to 40,800 virtual users over 20 minutes, subscribing each virtual user to a room and emitting 1 message per second to all users in that room. The test report initially showed 20–40% of virtual users connected yet failed to receive a message while Twine server CPU and memory stayed low. Upgrading the Artillery load-generator servers immediately dropped that failure rate to 2–4% across 6,000-user runs, and a simplified 48,000-connection run brought message receipt errors down to 0.7%.',
+      ],
+    },
+  ] as CaseStudyExcerptSection[],
+};
 
 export const FLAGSHIP_PROJECT: ProjectItem = {
   id: 'jobpilot',
@@ -284,8 +324,8 @@ export const FLAGSHIP_PROJECT: ProjectItem = {
   links: [
     { label: 'GitHub Repository', href: 'https://github.com/ChristopherBrum/jobpilot' },
     {
-      label: 'Architecture Diagram',
-      href: 'https://github.com/ChristopherBrum/jobpilot#architecture',
+      label: 'How It Works',
+      href: 'https://github.com/ChristopherBrum/jobpilot#how-it-works',
     },
   ],
 };

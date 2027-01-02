@@ -15,7 +15,7 @@ import { SITE } from '../data/portfolio';
       <input
         id="cmd-input"
         type="text"
-        placeholder="Jump to Projects, Experience, About, Notes, Cats, Theme..."
+        placeholder="Jump to Projects, Experience, About, Writing, Cats, Theme..."
         autocomplete="off"
         class="w-full bg-transparent text-xs themed-ink focus:outline-none"
       />
@@ -37,7 +37,7 @@ import { SITE } from '../data/portfolio';
     { label: '01 // Open Projects', hint: 'JobPilot, Belli, Claude Harness, Snake Brains', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'projects' } })) },
     { label: '02 // Open Experience', hint: 'LoadUp, Twine Real-Time, Launch School', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'experience' } })) },
     { label: '03 // Open About', hint: 'Bio, Stack, Contact', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'about' } })) },
-    { label: '04 // Open Build Notes', hint: 'Architecture write-ups', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'notes' } })) },
+    { label: '04 // Open Writing & Talks', hint: 'Twine Case Study excerpt, Tech Talk, Docs', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'writing' } })) },
     { label: '05 // Meet Beemo & Helly', hint: 'Co-worker bios & Hellmo Mode', run: () => window.dispatchEvent(new CustomEvent('cbrum:open-dossier', { detail: { panel: 'cats' } })) },
     { label: 'Toggle Light / Dark Mode', hint: 'Switch theme', run: () => window.dispatchEvent(new CustomEvent('cbrum:toggle-theme')) },
     { label: 'Open Résumé PDF ↗', hint: '1-page PDF', run: () => window.open(siteResume, '_blank', 'noopener,noreferrer') },
