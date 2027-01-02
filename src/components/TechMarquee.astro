@@ -1,0 +1,55 @@
+---
+import { SITE } from '../data/portfolio';
+
+const MARQUEE_TECHS = [
+  'Ruby on Rails',
+  'PostgreSQL',
+  'Elasticsearch',
+  'TypeScript',
+  'Python',
+  'Django',
+  'Socket.IO',
+  'Redis',
+  'Playwright',
+  'AWS',
+  'React',
+  'Sidekiq',
+  'Bash',
+  'Ruby',
+];
+---
+
+<div class="shrink-0">
+  <div class="flex items-center justify-between px-5 pb-1.5 font-mono text-xs sm:px-8">
+    <span class="themed-faint">CLICK ANY TECHNOLOGY BELOW TO VIEW MATCHING WORK &#8595;</span>
+    <span id="cat-chatter" class="hidden themed-accent-text md:inline"></span>
+  </div>
+
+  <!-- Scrolling Tech Marquee -->
+  <div class="overflow-hidden border-t border-b themed-border themed-bg-alt py-3">
+    <div class="marquee-track font-mono text-sm tracking-widest uppercase">
+      {[...MARQUEE_TECHS, ...MARQUEE_TECHS].map((tech) => (
+        <>
+          <button
+            type="button"
+            data-tech-filter={tech}
+            class="tech-chip px-4 py-0.5 themed-ink cursor-pointer whitespace-nowrap"
+          >
+            {tech}
+          </button>
+          <span class="themed-faint select-none" aria-hidden="true">/</span>
+        </>
+      ))}
+    </div>
+  </div>
+
+  <!-- Compact Bottom Footer -->
+  <footer class="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 font-mono text-xs themed-muted sm:px-8">
+    <div>&copy; {new Date().getFullYear()} {SITE.name.toUpperCase()} &middot; {SITE.location.toUpperCase()}</div>
+    <div class="flex items-center gap-4">
+      <button type="button" data-copy-email class="hover:underline cursor-pointer">
+        {SITE.email}
+      </button>
+    </div>
+  </footer>
+</div>

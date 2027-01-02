@@ -1,0 +1,194 @@
+---
+import { SITE } from '../data/portfolio';
+---
+
+<script define:vars={{ siteEmail: SITE.email }}>
+  function initHellmoEngine() {
+    const toastEl = document.getElementById('site-toast');
+    const chatterEl = document.getElementById('cat-chatter');
+    const canvas = document.getElementById('hellmo-canvas');
+    const hud = document.getElementById('hellmo-hud');
+    const countEl = document.getElementById('hellmo-count');
+    const calmBtn = document.getElementById('hellmo-calm-btn');
+    const homeShell = document.getElementById('spatial-home');
+
+  let toastTimer = 0;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.remove('hidden');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.add('hidden'), 2400);
+  }
+
+  // Copy email buttons
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+    if (target.closest('[data-copy-email]')) {
+      navigator.clipboard?.writeText(siteEmail).catch(() => {});
+      showToast(`COPIED: ${siteEmail}`);
+    }
+  });
+
+  // Beemo petting
+  const BEEMO_QUOTES = [
+    'Beemo purrs softly. (+10 focus)',
+    'Beemo approves of clean Postgres indexes.',
+    'Beemo is loafing on the keyboard.',
+    'Beemo says: keep it simple, ship it clean.',
+  ];
+  let beemoIdx = 0;
+
+  function petBeemo() {
+    const msg = BEEMO_QUOTES[beemoIdx++ % BEEMO_QUOTES.length];
+    showToast(msg);
+    if (chatterEl) chatterEl.textContent = msg;
+  }
+
+  // Hellmo Mode 60fps Canvas Engine (Neon Green palette)
+  let hellmoActive = false;
+  let blasts = 0;
+  let rafId = 0;
+  const particles = [];
+
+  function getPaletteColors() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    return isDark
+      ? ['#39FF14', '#B4FF00', '#00FF88', '#F4F4F0']
+      : ['#B4FF00', '#00E639', '#0B7A18', '#0A0A0B'];
+  }
+
+  function resizeCanvas() {
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function spawnBurst(x, y, count = 30) {
+    const colors = getPaletteColors();
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      const speed = 2.5 + Math.random() * 8;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.6,
+        size: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1,
+        decay: 0.02 + Math.random() * 0.02,
+      });
+    }
+
+    blasts++;
+    if (countEl) countEl.textContent = String(blasts);
+
+    if (homeShell && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      homeShell.classList.remove('hellmo-shake');
+      void homeShell.offsetWidth;
+      homeShell.classList.add('hellmo-shake');
+    }
+
+    if (!rafId) tick();
+  }
+
+  function tick() {
+    if (!(canvas instanceof HTMLCanvasElement)) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.18;
+      p.alpha -= p.decay;
+      if (p.alpha <= 0) {
+        particles.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+    }
+    ctx.globalAlpha = 1;
+
+    if (particles.length > 0) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+    }
+  }
+
+  function setHellmo(on) {
+    hellmoActive = on;
+    document.body.classList.toggle('hellmo-active', on);
+    if (hud) {
+      hud.classList.toggle('hidden', !on);
+      hud.classList.toggle('flex', on);
+    }
+    if (on) {
+      spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 42);
+      showToast('HELLMO ACTIVE — CLICK ANYWHERE TO DETONATE');
+    } else {
+      showToast('Helly has been bribed with treats.');
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+
+    if (target.closest('[data-pet-beemo]')) {
+      event.stopPropagation();
+      petBeemo();
+      return;
+    }
+
+    if (target.closest('[data-toggle-hellmo]')) {
+      event.stopPropagation();
+      setHellmo(!hellmoActive);
+      return;
+    }
+
+    if (!hellmoActive) return;
+    if (target.closest('#hellmo-hud')) return;
+    spawnBurst(event.clientX, event.clientY, 26);
+  });
+
+  calmBtn?.addEventListener('click', () => setHellmo(false));
+  window.addEventListener('cbrum:hellmo-on', () => setHellmo(true));
+  window.addEventListener('cbrum:hellmo-off', () => setHellmo(false));
+
+  // DevTools easter egg API
+  window.hellmo = () => {
+    setHellmo(true);
+    return 'Hellmo Mode engaged. Click anywhere to detonate.';
+  };
+  window.calm = () => {
+    setHellmo(false);
+    return 'Hellmo Mode off.';
+  };
+  window.beemo = () => {
+    petBeemo();
+    return 'Beemo purrs.';
+  };
+
+  console.log(
+    '%cCBRUM.DEV // CHRISTOPHER BRUM\n%cBackend-leaning full-stack engineer in Portland, OR.\nTry hellmo(), calm(), or beemo() right here.',
+    'font-family:monospace;font-size:14px;font-weight:bold;background:#B4FF00;color:#0A0A0B;padding:4px 8px;',
+    'font-family:monospace;font-size:12px;color:#0B7A18;',
+  );
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHellmoEngine, { once: true });
+  } else {
+    initHellmoEngine();
+  }
+</script>
